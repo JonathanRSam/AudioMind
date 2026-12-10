@@ -1,0 +1,88 @@
+{
+ "title": "Interview: Remote Work (two speakers)",
+ "language": "en",
+ "audio_type": "speech",
+ "duration": 75.53,
+ "segments": [
+  {
+   "start": 0.5,
+   "end": 7.45,
+   "text": "Welcome to the show. Today we are talking about remote work, and I am joined by Doctor Rivera.",
+   "speaker": "Host"
+  },
+  {
+   "start": 8.05,
+   "end": 13.66,
+   "text": "Thank you for having me. I have studied remote teams for about ten years now.",
+   "speaker": "Guest"
+  },
+  {
+   "start": 14.26,
+   "end": 19.66,
+   "text": "Let us start with productivity. Do people really work better from home?",
+   "speaker": "Host"
+  },
+  {
+   "start": 20.26,
+   "end": 27.35,
+   "text": "In my research, focused individual tasks improve at home, mostly because there are fewer interruptions.",
+   "speaker": "Guest"
+  },
+  {
+   "start": 27.95,
+   "end": 32.91,
+   "text": "But many managers say that collaboration suffers when everyone is remote.",
+   "speaker": "Host"
+  },
+  {
+   "start": 33.51,
+   "end": 42.31,
+   "text": "I disagree with that. Collaboration changes, it does not disappear, as long as teams agree on clear communication habits.",
+   "speaker": "Guest"
+  },
+  {
+   "start": 42.91,
+   "end": 46.99,
+   "text": "What is your advice for companies that are still undecided?",
+   "speaker": "Host"
+  },
+  {
+   "start": 47.59,
+   "end": 54.75,
+   "text": "My recommendation is to run a three month pilot, measure the results, and then decide together with the employees.",
+   "speaker": "Guest"
+  },
+  {
+   "start": 55.35,
+   "end": 58.85,
+   "text": "And what about new employees who need mentoring?",
+   "speaker": "Host"
+  },
+  {
+   "start": 59.45,
+   "end": 66.18,
+   "text": "That is the hardest part. New hires should spend their first month in the office with a dedicated mentor.",
+   "speaker": "Guest"
+  },
+  {
+   "start": 66.78,
+   "end": 71.12,
+   "text": "Thank you, Doctor Rivera. That was very helpful.",
+   "speaker": "Host"
+  },
+  {
+   "start": 71.72,
+   "end": 74.93,
+   "text": "My pleasure. Thank you for the conversation.",
+   "speaker": "Guest"
+  }
+ ],
+ "speakers": [
+  "Host",
+  "Guest"
+ ],
+ "topics": [],
+ "qa": [],
+ "file": "interview_remote_work.mp3",
+ "sha1": "ef4137de0d3604a8abf550acd1ccca248a701628"
+}

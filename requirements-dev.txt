@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+reportlab>=4        # builds the technical-report PDF (scripts/build_report.py)
+pillow

@@ -1,0 +1,3 @@
+# Optional: multilingual semantic embeddings (downloads a ~220 MB model on first use).
+# Without it AudioMind falls back to a built-in lexical embedder + SQLite FTS5 keyword search.
+fastembed>=0.3

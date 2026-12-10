@@ -1,0 +1,299 @@
+{
+ "title": "Introduction to Machine Learning (sample lecture)",
+ "language": "en",
+ "audio_type": "speech",
+ "duration": 256.21,
+ "segments": [
+  {
+   "start": 0.5,
+   "end": 5.03,
+   "text": "Good morning everyone, and welcome to this lecture on machine learning."
+  },
+  {
+   "start": 5.38,
+   "end": 10.42,
+   "text": "Today we will build a clear picture of what machine learning is and where it is used."
+  },
+  {
+   "start": 10.77,
+   "end": 19.25,
+   "text": "Machine learning is a branch of artificial intelligence in which computers learn patterns from data instead of following hand written rules."
+  },
+  {
+   "start": 19.6,
+   "end": 29.0,
+   "text": "A traditional program takes rules and data and produces answers, while a machine learning system takes data and answers and produces the rules."
+  },
+  {
+   "start": 29.35,
+   "end": 38.22,
+   "text": "We will cover four things today: supervised learning, unsupervised learning, neural networks, and practical applications."
+  },
+  {
+   "start": 39.32,
+   "end": 45.06,
+   "text": "Let us begin with supervised learning, which is the most common kind of machine learning."
+  },
+  {
+   "start": 45.41,
+   "end": 52.78,
+   "text": "In supervised learning the training data contains examples together with the correct answers, which we call labels."
+  },
+  {
+   "start": 53.13,
+   "end": 60.3,
+   "text": "The model studies the labeled examples and learns to make predictions for new examples that it has never seen."
+  },
+  {
+   "start": 60.65,
+   "end": 65.49,
+   "text": "There are two main problems in this setting, classification and regression."
+  },
+  {
+   "start": 65.84,
+   "end": 72.73,
+   "text": "Classification predicts a category, for example deciding whether an email is spam or not spam."
+  },
+  {
+   "start": 73.08,
+   "end": 80.03,
+   "text": "Regression predicts a number, for example estimating the price of a house from its size and location."
+  },
+  {
+   "start": 80.38,
+   "end": 89.22,
+   "text": "A typical spam filter might be trained on a dataset of ten thousand labeled emails, and it reaches about ninety five percent accuracy."
+  },
+  {
+   "start": 89.57,
+   "end": 96.31,
+   "text": "The quality of the labels matters a great deal, because a model can only be as good as the data it learns from."
+  },
+  {
+   "start": 97.41,
+   "end": 102.3,
+   "text": "Now we move to unsupervised learning, where the data has no labels at all."
+  },
+  {
+   "start": 102.65,
+   "end": 107.47,
+   "text": "The goal here is to discover structure that is already hidden inside the data."
+  },
+  {
+   "start": 107.82,
+   "end": 116.52,
+   "text": "The first technique is clustering, which groups similar items together, for example grouping customers with similar buying habits."
+  },
+  {
+   "start": 116.87,
+   "end": 125.26,
+   "text": "The second technique is dimensionality reduction, which compresses many features into a few while keeping the important information."
+  },
+  {
+   "start": 125.61,
+   "end": 129.87,
+   "text": "So what is the difference between clustering and classification?"
+  },
+  {
+   "start": 130.22,
+   "end": 138.29,
+   "text": "Classification needs labels that were given in advance, whereas clustering finds the groups by itself without any labels."
+  },
+  {
+   "start": 138.64,
+   "end": 144.15,
+   "text": "Another question people often ask is how much data is enough for a model to work well."
+  },
+  {
+   "start": 144.5,
+   "end": 149.46,
+   "text": "Honestly, that is an open question and we will not settle it in this lecture."
+  },
+  {
+   "start": 150.56,
+   "end": 155.95,
+   "text": "The third topic is neural networks, which are the engine behind modern deep learning."
+  },
+  {
+   "start": 156.3,
+   "end": 163.94,
+   "text": "A neural network is made of layers of simple units called neurons, and each neuron combines its inputs using weights."
+  },
+  {
+   "start": 164.29,
+   "end": 172.74,
+   "text": "The network learns by adjusting those weights with an algorithm called backpropagation, which reduces the prediction error step by step."
+  },
+  {
+   "start": 173.09,
+   "end": 180.7,
+   "text": "Deep networks with many layers can recognise faces in photographs and translate speech from one language to another."
+  },
+  {
+   "start": 181.05,
+   "end": 186.59,
+   "text": "Some researchers argue that neural networks are black boxes that cannot be explained."
+  },
+  {
+   "start": 186.94,
+   "end": 193.16,
+   "text": "Others disagree and say that new explanation techniques make these models far easier to inspect."
+  },
+  {
+   "start": 193.51,
+   "end": 200.53,
+   "text": "I think both sides have a point, so you should always validate a neural network carefully before trusting it."
+  },
+  {
+   "start": 201.63,
+   "end": 206.24,
+   "text": "Finally, let us look at practical applications of machine learning."
+  },
+  {
+   "start": 206.59,
+   "end": 215.98,
+   "text": "Hospitals use it to detect diseases in medical images, banks use it to flag fraud, and online shops use it to recommend products."
+  },
+  {
+   "start": 216.33,
+   "end": 224.33,
+   "text": "My recommendation is to start with a simple model first, and only move to a neural network when the simple model is not good enough."
+  },
+  {
+   "start": 224.68,
+   "end": 231.93,
+   "text": "For the homework, please implement a linear regression model on the housing dataset and submit it by next Friday."
+  },
+  {
+   "start": 232.28,
+   "end": 238.38,
+   "text": "I also recommend reading the book Pattern Recognition and Machine Learning by Christopher Bishop."
+  },
+  {
+   "start": 238.73,
+   "end": 251.11,
+   "text": "To conclude, machine learning turns data into predictions, supervised methods need labels, unsupervised methods find structure, and neural networks power many modern systems."
+  },
+  {
+   "start": 251.46,
+   "end": 255.12,
+   "text": "Thank you all for listening, and see you next week."
+  }
+ ],
+ "topics": [
+  {
+   "title": "Introduction to Machine Learning",
+   "start": 0.5,
+   "end": 38.22
+  },
+  {
+   "title": "Supervised Learning",
+   "start": 39.32,
+   "end": 96.31
+  },
+  {
+   "title": "Unsupervised Learning",
+   "start": 97.41,
+   "end": 149.46
+  },
+  {
+   "title": "Neural Networks",
+   "start": 150.56,
+   "end": 200.53
+  },
+  {
+   "title": "Practical Applications and Conclusions",
+   "start": 201.63,
+   "end": 255.12
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is machine learning?",
+   "contains": [
+    "branch of artificial intelligence"
+   ],
+   "segments": [
+    2
+   ]
+  },
+  {
+   "q": "What is the difference between classification and regression?",
+   "contains": [
+    "predicts a category",
+    "predicts a number"
+   ],
+   "segments": [
+    9,
+    10
+   ]
+  },
+  {
+   "q": "What accuracy did the spam filter reach?",
+   "contains": [
+    "ninety five percent"
+   ],
+   "segments": [
+    11
+   ]
+  },
+  {
+   "q": "What is the difference between clustering and classification?",
+   "contains": [
+    "Classification needs labels"
+   ],
+   "segments": [
+    18
+   ]
+  },
+  {
+   "q": "How does a neural network learn?",
+   "contains": [
+    "backpropagation"
+   ],
+   "segments": [
+    23
+   ]
+  },
+  {
+   "q": "What homework was assigned?",
+   "contains": [
+    "linear regression"
+   ],
+   "segments": [
+    31
+   ]
+  },
+  {
+   "q": "Which book was recommended?",
+   "contains": [
+    "Christopher Bishop"
+   ],
+   "segments": [
+    32
+   ]
+  },
+  {
+   "q": "What are the arguments about neural networks being black boxes?",
+   "contains": [
+    "black boxes",
+    "Others disagree"
+   ],
+   "segments": [
+    25,
+    26
+   ]
+  },
+  {
+   "q": "How much data is enough?",
+   "contains": [
+    "open question"
+   ],
+   "segments": [
+    20
+   ]
+  }
+ ],
+ "file": "lecture_intro_ml.mp3",
+ "sha1": "fa34a6290f79730676cbacc53266c37fd085f34c"
+}

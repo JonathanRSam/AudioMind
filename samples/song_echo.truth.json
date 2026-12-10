@@ -1,0 +1,190 @@
+{
+ "title": "Echo (synthetic demo song)",
+ "language": "en",
+ "audio_type": "music",
+ "duration": 126.8,
+ "segments": [
+  {
+   "start": 9.9,
+   "end": 13.9,
+   "text": "The city lights are fading out tonight"
+  },
+  {
+   "start": 19.5,
+   "end": 23.28,
+   "text": "I carry all my dreams across the sea"
+  },
+  {
+   "start": 29.1,
+   "end": 32.54,
+   "text": "We are the echo, we are the sound"
+  },
+  {
+   "start": 38.7,
+   "end": 42.55,
+   "text": "We rise again, we rise again"
+  },
+  {
+   "start": 48.3,
+   "end": 52.63,
+   "text": "The morning finds me walking down the road"
+  },
+  {
+   "start": 57.9,
+   "end": 62.09,
+   "text": "The rhythm of my heart still leads me home"
+  },
+  {
+   "start": 67.5,
+   "end": 70.94,
+   "text": "We are the echo, we are the sound"
+  },
+  {
+   "start": 77.1,
+   "end": 80.95,
+   "text": "We rise again, we rise again"
+  },
+  {
+   "start": 86.7,
+   "end": 90.25,
+   "text": "And if the world should fall apart"
+  },
+  {
+   "start": 91.5,
+   "end": 95.42,
+   "text": "I will hold the light inside my heart"
+  },
+  {
+   "start": 96.3,
+   "end": 99.74,
+   "text": "We are the echo, we are the sound"
+  },
+  {
+   "start": 105.9,
+   "end": 109.75,
+   "text": "We rise again, we rise again"
+  }
+ ],
+ "lyrics": [
+  {
+   "start": 9.9,
+   "end": 13.9,
+   "text": "The city lights are fading out tonight",
+   "section": "Verse"
+  },
+  {
+   "start": 19.5,
+   "end": 23.28,
+   "text": "I carry all my dreams across the sea",
+   "section": "Verse"
+  },
+  {
+   "start": 29.1,
+   "end": 32.54,
+   "text": "We are the echo, we are the sound",
+   "section": "Chorus"
+  },
+  {
+   "start": 38.7,
+   "end": 42.55,
+   "text": "We rise again, we rise again",
+   "section": "Chorus"
+  },
+  {
+   "start": 48.3,
+   "end": 52.63,
+   "text": "The morning finds me walking down the road",
+   "section": "Verse"
+  },
+  {
+   "start": 57.9,
+   "end": 62.09,
+   "text": "The rhythm of my heart still leads me home",
+   "section": "Verse"
+  },
+  {
+   "start": 67.5,
+   "end": 70.94,
+   "text": "We are the echo, we are the sound",
+   "section": "Chorus"
+  },
+  {
+   "start": 77.1,
+   "end": 80.95,
+   "text": "We rise again, we rise again",
+   "section": "Chorus"
+  },
+  {
+   "start": 86.7,
+   "end": 90.25,
+   "text": "And if the world should fall apart",
+   "section": "Bridge"
+  },
+  {
+   "start": 91.5,
+   "end": 95.42,
+   "text": "I will hold the light inside my heart",
+   "section": "Bridge"
+  },
+  {
+   "start": 96.3,
+   "end": 99.74,
+   "text": "We are the echo, we are the sound",
+   "section": "Chorus"
+  },
+  {
+   "start": 105.9,
+   "end": 109.75,
+   "text": "We rise again, we rise again",
+   "section": "Chorus"
+  }
+ ],
+ "structure": [
+  {
+   "label": "Intro",
+   "start": 0.0,
+   "end": 9.6
+  },
+  {
+   "label": "Verse",
+   "start": 9.6,
+   "end": 28.8
+  },
+  {
+   "label": "Chorus",
+   "start": 28.8,
+   "end": 48.0
+  },
+  {
+   "label": "Verse",
+   "start": 48.0,
+   "end": 67.2
+  },
+  {
+   "label": "Chorus",
+   "start": 67.2,
+   "end": 86.4
+  },
+  {
+   "label": "Bridge",
+   "start": 86.4,
+   "end": 96.0
+  },
+  {
+   "label": "Chorus",
+   "start": 96.0,
+   "end": 115.2
+  },
+  {
+   "label": "Outro",
+   "start": 115.2,
+   "end": 124.8
+  }
+ ],
+ "tempo_bpm": 100,
+ "key": "A minor",
+ "topics": [],
+ "qa": [],
+ "file": "song_echo.mp3",
+ "sha1": "3419753bfdf4a315c62f29800b2f974eee14b1f3"
+}

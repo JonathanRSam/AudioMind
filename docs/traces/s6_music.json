@@ -1,0 +1,1717 @@
+{
+ "id": 4,
+ "recording_id": "f89b0f4169ee",
+ "request": "Analyze this recording fully.",
+ "status": "completed",
+ "understanding": "Run a full analysis of the recording",
+ "question": null,
+ "options": {
+  "fresh": true,
+  "checkpoint": false,
+  "adapted": true
+ },
+ "amendments": [],
+ "summary": {
+  "text": "6 task(s) completed. Quality score 100%.",
+  "evaluation": {
+   "satisfied": true,
+   "comment": "All requested tasks completed."
+  },
+  "warnings": [
+   "Low signal-to-noise ratio (≈9.1 dB): heavy background noise may reduce transcription accuracy."
+  ],
+  "failed": []
+ },
+ "replans": 0,
+ "created_at": 1796912273.8855126,
+ "finished_at": 1796912276.7822344,
+ "tasks": [
+  {
+   "id": 34,
+   "run_id": 4,
+   "key": "validate_audio",
+   "type": "validate_audio",
+   "agent": "audio",
+   "title": "Validate & profile audio",
+   "params": {},
+   "deps": [],
+   "status": "done",
+   "attempts": 1,
+   "result": {
+    "summary": "MP3 · 02:07 · 22050 Hz · classified as music",
+    "audio_type": "music",
+    "issues": [
+     "Low signal-to-noise ratio (≈9.1 dB): heavy background noise may reduce transcription accuracy."
+    ],
+    "decision": "signal heuristics: speech-likeness 0.37 → mixed; vocals/speech found in probe (37 words in 50 s)",
+    "warnings": [
+     "Low signal-to-noise ratio (≈9.1 dB): heavy background noise may reduce transcription accuracy."
+    ]
+   },
+   "error": null,
+   "tools": [
+    {
+     "tool": "audio_probe",
+     "ok": true,
+     "ms": 37
+    },
+    {
+     "tool": "audio_check",
+     "ok": true,
+     "ms": 359
+    },
+    {
+     "tool": "audio_profile",
+     "ok": true,
+     "ms": 406
+    },
+    {
+     "tool": "audio_extract",
+     "ok": true,
+     "ms": 214
+    },
+    {
+     "tool": "speech_to_text",
+     "ok": true,
+     "ms": 41
+    },
+    {
+     "tool": "audio_extract",
+     "ok": true,
+     "ms": 230
+    },
+    {
+     "tool": "speech_to_text",
+     "ok": true,
+     "ms": 40
+    }
+   ],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Needed by transcribe",
+   "origin": "prerequisite",
+   "started_at": 1796912273.9438825,
+   "finished_at": 1796912275.2989163,
+   "progress": 1.0
+  },
+  {
+   "id": 35,
+   "run_id": 4,
+   "key": "transcribe",
+   "type": "transcribe",
+   "agent": "audio",
+   "title": "Transcribe audio",
+   "params": {},
+   "deps": [
+    "validate_audio"
+   ],
+   "status": "done",
+   "attempts": 1,
+   "result": {
+    "summary": "12 segments · 89 words · 1 chunk(s) · language English",
+    "segments": 12,
+    "language": "en",
+    "chunks": 1,
+    "gaps": [],
+    "uncertain": 0,
+    "warnings": []
+   },
+   "error": null,
+   "tools": [
+    {
+     "tool": "audio_split",
+     "ok": true,
+     "ms": 705
+    },
+    {
+     "tool": "speech_to_text",
+     "ok": true,
+     "ms": 39
+    },
+    {
+     "tool": "db_save_segments",
+     "ok": true,
+     "ms": 3
+    }
+   ],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "A transcript is needed for everything else",
+   "origin": "plan",
+   "started_at": 1796912275.3237936,
+   "finished_at": 1796912276.08828,
+   "progress": 1.0
+  },
+  {
+   "id": 36,
+   "run_id": 4,
+   "key": "diarize",
+   "type": "diarize",
+   "agent": "audio",
+   "title": "Separate speakers",
+   "params": {},
+   "deps": [
+    "transcribe"
+   ],
+   "status": "skipped",
+   "attempts": 0,
+   "result": {
+    "summary": "Not applicable: this is a music recording"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Label speakers in the transcript",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912275.3037872,
+   "progress": 0.0
+  },
+  {
+   "id": 37,
+   "run_id": 4,
+   "key": "topics",
+   "type": "topics",
+   "agent": "structure",
+   "title": "Detect topics & structure",
+   "params": {},
+   "deps": [
+    "transcribe",
+    "diarize"
+   ],
+   "status": "skipped",
+   "attempts": 0,
+   "result": {
+    "summary": "Not applicable: this is a music recording"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Find the structure of the discussion",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912275.3051755,
+   "progress": 0.0
+  },
+  {
+   "id": 38,
+   "run_id": 4,
+   "key": "insights",
+   "type": "insights",
+   "agent": "insight",
+   "title": "Extract key information",
+   "params": {},
+   "deps": [
+    "transcribe",
+    "diarize",
+    "topics"
+   ],
+   "status": "skipped",
+   "attempts": 0,
+   "result": {
+    "summary": "Not applicable: this is a music recording"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Extract concepts, arguments, examples, Q&A and action items",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912275.3062656,
+   "progress": 0.0
+  },
+  {
+   "id": 39,
+   "run_id": 4,
+   "key": "summary:detailed",
+   "type": "summary",
+   "agent": "insight",
+   "title": "Detailed summary",
+   "params": {
+    "variant": "detailed",
+    "level": "standard",
+    "focus": ""
+   },
+   "deps": [
+    "transcribe",
+    "diarize",
+    "topics"
+   ],
+   "status": "skipped",
+   "attempts": 0,
+   "result": {
+    "summary": "Not applicable: this is a music recording"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "detailed summary",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912275.3074207,
+   "progress": 0.0
+  },
+  {
+   "id": 40,
+   "run_id": 4,
+   "key": "summary:quick",
+   "type": "summary",
+   "agent": "insight",
+   "title": "Quick summary",
+   "params": {
+    "variant": "quick",
+    "level": "standard",
+    "focus": ""
+   },
+   "deps": [
+    "transcribe",
+    "diarize"
+   ],
+   "status": "done",
+   "attempts": 1,
+   "result": {
+    "summary": "quick summary (standard) in English",
+    "artifact": "summary",
+    "variant": "quick",
+    "warnings": []
+   },
+   "error": null,
+   "tools": [
+    {
+     "tool": "db_save_artifact",
+     "ok": true,
+     "ms": 2
+    }
+   ],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "quick summary",
+   "origin": "plan",
+   "started_at": 1796912276.097426,
+   "finished_at": 1796912276.1114655,
+   "progress": 1.0
+  },
+  {
+   "id": 41,
+   "run_id": 4,
+   "key": "summary:sections",
+   "type": "summary",
+   "agent": "insight",
+   "title": "Sections summary",
+   "params": {
+    "variant": "sections",
+    "level": "standard",
+    "focus": ""
+   },
+   "deps": [
+    "transcribe",
+    "topics",
+    "diarize"
+   ],
+   "status": "skipped",
+   "attempts": 0,
+   "result": {
+    "summary": "Not applicable: this is a music recording"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "sections summary",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912275.3086722,
+   "progress": 0.0
+  },
+  {
+   "id": 42,
+   "run_id": 4,
+   "key": "summary:takeaways",
+   "type": "summary",
+   "agent": "insight",
+   "title": "Takeaways summary",
+   "params": {
+    "variant": "takeaways",
+    "level": "standard",
+    "focus": ""
+   },
+   "deps": [
+    "transcribe",
+    "diarize",
+    "topics"
+   ],
+   "status": "skipped",
+   "attempts": 0,
+   "result": {
+    "summary": "Not applicable: this is a music recording"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "takeaways summary",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912275.30999,
+   "progress": 0.0
+  },
+  {
+   "id": 43,
+   "run_id": 4,
+   "key": "index",
+   "type": "index",
+   "agent": "retrieval",
+   "title": "Build knowledge base (embeddings)",
+   "params": {},
+   "deps": [
+    "transcribe",
+    "diarize",
+    "topics",
+    "insights",
+    "summary:quick",
+    "summary:detailed",
+    "summary:sections",
+    "summary:takeaways",
+    "music_analysis"
+   ],
+   "status": "done",
+   "attempts": 1,
+   "result": {
+    "summary": "7 chunks indexed (3 transcript + 4 analysis) · backend hash1024",
+    "chunks": 7,
+    "warnings": []
+   },
+   "error": null,
+   "tools": [
+    {
+     "tool": "vector_index",
+     "ok": true,
+     "ms": 46
+    }
+   ],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Make the recording searchable",
+   "origin": "plan",
+   "started_at": 1796912276.7020166,
+   "finished_at": 1796912276.7585828,
+   "progress": 1.0
+  },
+  {
+   "id": 44,
+   "run_id": 4,
+   "key": "qa_check",
+   "type": "qa_check",
+   "agent": "retrieval",
+   "title": "Quality assurance",
+   "params": {},
+   "deps": [
+    "validate_audio",
+    "transcribe",
+    "diarize",
+    "topics",
+    "insights",
+    "summary:quick",
+    "summary:detailed",
+    "summary:sections",
+    "summary:takeaways",
+    "music_analysis"
+   ],
+   "status": "done",
+   "attempts": 1,
+   "result": {
+    "summary": "quality 100% · 0 error(s), 0 warning(s)",
+    "issues": [],
+    "metrics": {
+     "transcript_segments": 12,
+     "transcript_coverage": 0.36,
+     "uncertain_share": 0.0,
+     "timestamps_monotonic": true,
+     "timestamps_in_range": true,
+     "gaps": 0,
+     "summary_spot_checked": 4,
+     "summary_unsupported": 0
+    },
+    "score": 1.0,
+    "warnings": [],
+    "reflected": true
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Verify the results",
+   "origin": "plan",
+   "started_at": 1796912276.70264,
+   "finished_at": 1796912276.7719426,
+   "progress": 1.0
+  },
+  {
+   "id": 45,
+   "run_id": 4,
+   "key": "music_analysis",
+   "type": "music_analysis",
+   "agent": "audio",
+   "title": "Analyse music",
+   "params": {},
+   "deps": [
+    "validate_audio",
+    "transcribe",
+    "diarize"
+   ],
+   "status": "done",
+   "attempts": 1,
+   "result": {
+    "summary": "99 BPM · C major · 8 sections · lyrics extracted",
+    "artifact": "music",
+    "warnings": []
+   },
+   "error": null,
+   "tools": [
+    {
+     "tool": "music_features",
+     "ok": true,
+     "ms": 570
+    },
+    {
+     "tool": "db_save_artifact",
+     "ok": true,
+     "ms": 3
+    }
+   ],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Recording classified as music",
+   "origin": "plan",
+   "started_at": 1796912276.0979059,
+   "finished_at": 1796912276.6841867,
+   "progress": 1.0
+  }
+ ],
+ "progress": 1.0,
+ "events": [
+  {
+   "id": 296,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.8881192,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "request",
+   "task_key": null,
+   "message": "User request: Analyze this recording fully.",
+   "data": null
+  },
+  {
+   "id": 297,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.906221,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "info",
+   "task_key": null,
+   "message": "Planning: asking the planner which tasks are needed",
+   "data": null
+  },
+  {
+   "id": 298,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9261954,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan",
+   "task_key": null,
+   "message": "Plan (rules): Run a full analysis of the recording",
+   "data": {
+    "tasks": [
+     {
+      "key": "validate_audio",
+      "title": "Validate & profile audio",
+      "deps": [],
+      "status": "pending",
+      "reason": "Needed by transcribe"
+     },
+     {
+      "key": "transcribe",
+      "title": "Transcribe audio",
+      "deps": [
+       "validate_audio"
+      ],
+      "status": "pending",
+      "reason": "A transcript is needed for everything else"
+     },
+     {
+      "key": "diarize",
+      "title": "Separate speakers",
+      "deps": [
+       "transcribe"
+      ],
+      "status": "pending",
+      "reason": "Label speakers in the transcript"
+     },
+     {
+      "key": "topics",
+      "title": "Detect topics & structure",
+      "deps": [
+       "transcribe",
+       "diarize"
+      ],
+      "status": "pending",
+      "reason": "Find the structure of the discussion"
+     },
+     {
+      "key": "insights",
+      "title": "Extract key information",
+      "deps": [
+       "transcribe",
+       "diarize",
+       "topics"
+      ],
+      "status": "pending",
+      "reason": "Extract concepts, arguments, examples, Q&A and action items"
+     },
+     {
+      "key": "summary:detailed",
+      "title": "Detailed summary",
+      "deps": [
+       "transcribe",
+       "diarize",
+       "topics"
+      ],
+      "status": "pending",
+      "reason": "detailed summary"
+     },
+     {
+      "key": "summary:quick",
+      "title": "Quick summary",
+      "deps": [
+       "transcribe",
+       "diarize"
+      ],
+      "status": "pending",
+      "reason": "quick summary"
+     },
+     {
+      "key": "summary:sections",
+      "title": "Sections summary",
+      "deps": [
+       "transcribe",
+       "topics",
+       "diarize"
+      ],
+      "status": "pending",
+      "reason": "sections summary"
+     },
+     {
+      "key": "summary:takeaways",
+      "title": "Takeaways summary",
+      "deps": [
+       "transcribe",
+       "diarize",
+       "topics"
+      ],
+      "status": "pending",
+      "reason": "takeaways summary"
+     },
+     {
+      "key": "index",
+      "title": "Build knowledge base (embeddings)",
+      "deps": [
+       "transcribe",
+       "diarize",
+       "topics",
+       "insights",
+       "summary:quick",
+       "summary:detailed",
+       "summary:sections",
+       "summary:takeaways"
+      ],
+      "status": "pending",
+      "reason": "Make the recording searchable"
+     },
+     {
+      "key": "qa_check",
+      "title": "Quality assurance",
+      "deps": [
+       "validate_audio",
+       "transcribe",
+       "diarize",
+       "topics",
+       "insights",
+       "summary:quick",
+       "summary:detailed",
+       "summary:sections",
+       "summary:takeaways"
+      ],
+      "status": "pending",
+      "reason": "Verify the results"
+     }
+    ]
+   }
+  },
+  {
+   "id": 299,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9276705,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "validate_audio",
+   "message": "+ Validate & profile audio  (prerequisite)",
+   "data": null
+  },
+  {
+   "id": 300,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.928874,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "transcribe",
+   "message": "+ Transcribe audio ← needs validate_audio",
+   "data": null
+  },
+  {
+   "id": 301,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9300535,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "diarize",
+   "message": "+ Separate speakers ← needs transcribe",
+   "data": null
+  },
+  {
+   "id": 302,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9312341,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "topics",
+   "message": "+ Detect topics & structure ← needs transcribe, diarize",
+   "data": null
+  },
+  {
+   "id": 303,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9325247,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "insights",
+   "message": "+ Extract key information ← needs transcribe, diarize, topics",
+   "data": null
+  },
+  {
+   "id": 304,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9337015,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "summary:detailed",
+   "message": "+ Detailed summary ← needs transcribe, diarize, topics",
+   "data": null
+  },
+  {
+   "id": 305,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9350028,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "summary:quick",
+   "message": "+ Quick summary ← needs transcribe, diarize",
+   "data": null
+  },
+  {
+   "id": 306,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.936385,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "summary:sections",
+   "message": "+ Sections summary ← needs transcribe, topics, diarize",
+   "data": null
+  },
+  {
+   "id": 307,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9377348,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "summary:takeaways",
+   "message": "+ Takeaways summary ← needs transcribe, diarize, topics",
+   "data": null
+  },
+  {
+   "id": 308,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9391766,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "index",
+   "message": "+ Build knowledge base (embeddings) ← needs transcribe, diarize, topics, insights, summary:quick, summary:detailed, summary:sections, summary:takeaways",
+   "data": null
+  },
+  {
+   "id": 309,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9406207,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "qa_check",
+   "message": "+ Quality assurance ← needs validate_audio, transcribe, diarize, topics, insights, summary:quick, summary:detailed, summary:sections, summary:takeaways",
+   "data": null
+  },
+  {
+   "id": 310,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.945548,
+   "level": "info",
+   "agent": "audio",
+   "kind": "delegate",
+   "task_key": "validate_audio",
+   "message": "Orchestrator → Audio & Transcription Agent: Validate & profile audio",
+   "data": {
+    "reason": "Needed by transcribe"
+   }
+  },
+  {
+   "id": 311,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9470813,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "audio_probe(path=/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…)",
+   "data": {
+    "tool": "audio_probe",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 312,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9851856,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "audio_probe ✓ duration=126.876735, format=mp3, codec=mp3, sample_rate=22050, channels=1, bitrate=64015",
+   "data": {
+    "tool": "audio_probe",
+    "ms": 37,
+    "ok": true
+   }
+  },
+  {
+   "id": 313,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912273.9882178,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "audio_check(path=/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…, header_duration=126.876735)",
+   "data": {
+    "tool": "audio_check",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…",
+     "header_duration": "126.876735"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 314,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912274.347746,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "audio_check ✓ decoded_duration=126.774376, errors=[0], n_errors=0, truncated=False, ok=True",
+   "data": {
+    "tool": "audio_check",
+    "ms": 359,
+    "ok": true
+   }
+  },
+  {
+   "id": 315,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912274.3506598,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "audio_profile(path=/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…)",
+   "data": {
+    "tool": "audio_profile",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 316,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912274.757847,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "audio_profile ✓ speechiness=0.37233170775341395, window_scores=[8], speech_windows=0.0, music_windows=0.25, loudness_db=-21.2, snr_db=9.1",
+   "data": {
+    "tool": "audio_profile",
+    "ms": 406,
+    "ok": true
+   }
+  },
+  {
+   "id": 317,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912274.7600942,
+   "level": "info",
+   "agent": "audio",
+   "kind": "decision",
+   "task_key": "validate_audio",
+   "message": "Audio looks mixed-like (0.37); probing with speech-to-text to check for vocals",
+   "data": null
+  },
+  {
+   "id": 318,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912274.7619276,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "audio_extract(path=/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…, start=31.9, end=56.9, out=/tmp/audiomind_eval_w8yyhp3)",
+   "data": {
+    "tool": "audio_extract",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…",
+     "start": "31.9",
+     "end": "56.9",
+     "out": "/tmp/audiomind_eval_w8yyhp30/tmp/probe_f89b0f4169ee_0.mp3"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 319,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912274.9764206,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "audio_extract ✓ path=/tmp/audiomind_eval_w8yyhp30/tmp/probe_f89b0f4169ee_0.mp3",
+   "data": {
+    "tool": "audio_extract",
+    "ms": 214,
+    "ok": true
+   }
+  },
+  {
+   "id": 320,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912274.9781802,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "speech_to_text(path=/tmp/audiomind_eval_w8yyhp30/tmp/probe_f89b0f4169ee_0.mp3, hint={2})",
+   "data": {
+    "tool": "speech_to_text",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/tmp/probe_f89b0f4169ee_0.mp3",
+     "hint": "{2}"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 321,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.0175576,
+   "level": "debug",
+   "agent": "audio",
+   "kind": "llm",
+   "task_key": "validate_audio",
+   "message": "speech-to-text · sample ground-truth sidecar · 5 ms · 2 segments",
+   "data": null
+  },
+  {
+   "id": 322,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.0195553,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "speech_to_text ✓ language=en, duration=25.092, segments=[2]",
+   "data": {
+    "tool": "speech_to_text",
+    "ms": 41,
+    "ok": true
+   }
+  },
+  {
+   "id": 323,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.0209305,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "audio_extract(path=/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…, start=79.9, end=104.9, out=/tmp/audiomind_eval_w8yyhp)",
+   "data": {
+    "tool": "audio_extract",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…",
+     "start": "79.9",
+     "end": "104.9",
+     "out": "/tmp/audiomind_eval_w8yyhp30/tmp/probe_f89b0f4169ee_1.mp3"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 324,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.2521844,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "audio_extract ✓ path=/tmp/audiomind_eval_w8yyhp30/tmp/probe_f89b0f4169ee_1.mp3",
+   "data": {
+    "tool": "audio_extract",
+    "ms": 230,
+    "ok": true
+   }
+  },
+  {
+   "id": 325,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.2545476,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "speech_to_text(path=/tmp/audiomind_eval_w8yyhp30/tmp/probe_f89b0f4169ee_1.mp3, hint={2})",
+   "data": {
+    "tool": "speech_to_text",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/tmp/probe_f89b0f4169ee_1.mp3",
+     "hint": "{2}"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 326,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.2928715,
+   "level": "debug",
+   "agent": "audio",
+   "kind": "llm",
+   "task_key": "validate_audio",
+   "message": "speech-to-text · sample ground-truth sidecar · 5 ms · 3 segments",
+   "data": null
+  },
+  {
+   "id": 327,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.294625,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "speech_to_text ✓ language=en, duration=25.092, segments=[3]",
+   "data": {
+    "tool": "speech_to_text",
+    "ms": 40,
+    "ok": true
+   }
+  },
+  {
+   "id": 328,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.2980037,
+   "level": "warn",
+   "agent": "audio",
+   "kind": "warning",
+   "task_key": "validate_audio",
+   "message": "Low signal-to-noise ratio (≈9.1 dB): heavy background noise may reduce transcription accuracy.",
+   "data": null
+  },
+  {
+   "id": 329,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.3001735,
+   "level": "info",
+   "agent": "audio",
+   "kind": "result",
+   "task_key": "validate_audio",
+   "message": "✓ Validate & profile audio: MP3 · 02:07 · 22050 Hz · classified as music",
+   "data": null
+  },
+  {
+   "id": 330,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.3160768,
+   "level": "warn",
+   "agent": "orchestrator",
+   "kind": "adapt",
+   "task_key": null,
+   "message": "Audio classified as music → dropped speech-only tasks (Separate speakers, Detect topics & structure, Extract key information, Detailed summary, Sections summary, Takeaways summary); added the music-analysis path",
+   "data": {
+    "decision": "signal heuristics: speech-likeness 0.37 → mixed; vocals/speech found in probe (37 words in 50 s)"
+   }
+  },
+  {
+   "id": 331,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.3254988,
+   "level": "info",
+   "agent": "audio",
+   "kind": "delegate",
+   "task_key": "transcribe",
+   "message": "Orchestrator → Audio & Transcription Agent: Transcribe audio",
+   "data": {
+    "reason": "A transcript is needed for everything else"
+   }
+  },
+  {
+   "id": 332,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912275.3271365,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "transcribe",
+   "message": "audio_split(path=/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…, duration=126.876735, target=600.0, out_dir=/tmp/audio)",
+   "data": {
+    "tool": "audio_split",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…",
+     "duration": "126.876735",
+     "target": "600.0",
+     "out_dir": "/tmp/audiomind_eval_w8yyhp30/chunks/f89b0f4169ee"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 333,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.0330675,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "transcribe",
+   "message": "audio_split ✓ 1 items",
+   "data": {
+    "tool": "audio_split",
+    "ms": 705,
+    "ok": true
+   }
+  },
+  {
+   "id": 334,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.0357187,
+   "level": "info",
+   "agent": "audio",
+   "kind": "decision",
+   "task_key": "transcribe",
+   "message": "02:07 of audio → 1 chunk(s) of ≤10 min cut at silences; original offsets are preserved",
+   "data": null
+  },
+  {
+   "id": 335,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.0394309,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "transcribe",
+   "message": "speech_to_text(path=/tmp/audiomind_eval_w8yyhp30/chunks/f89b0f4169ee/chunk_000.…, language=en, prompt=None, hint={2})",
+   "data": {
+    "tool": "speech_to_text",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/chunks/f89b0f4169ee/chunk_000.…",
+     "language": "en",
+     "prompt": "None",
+     "hint": "{2}"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 336,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.077123,
+   "level": "debug",
+   "agent": "audio",
+   "kind": "llm",
+   "task_key": "transcribe",
+   "message": "speech-to-text · sample ground-truth sidecar · 5 ms · 12 segments",
+   "data": null
+  },
+  {
+   "id": 337,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.078892,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "transcribe",
+   "message": "speech_to_text ✓ language=en, duration=126.9, segments=[12]",
+   "data": {
+    "tool": "speech_to_text",
+    "ms": 39,
+    "ok": true
+   }
+  },
+  {
+   "id": 338,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.0803306,
+   "level": "info",
+   "agent": "audio",
+   "kind": "decision",
+   "task_key": "transcribe",
+   "message": "Language detected on first chunk: English – reusing it for the remaining chunks for consistency",
+   "data": null
+  },
+  {
+   "id": 339,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.0818868,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "transcribe",
+   "message": "db_save_segments(recording_id=f89b0f4169ee)",
+   "data": {
+    "tool": "db_save_segments",
+    "args": {
+     "recording_id": "f89b0f4169ee"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 340,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.085689,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "transcribe",
+   "message": "db_save_segments ✓ saved=12",
+   "data": {
+    "tool": "db_save_segments",
+    "ms": 3,
+    "ok": true
+   }
+  },
+  {
+   "id": 341,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.0896778,
+   "level": "info",
+   "agent": "audio",
+   "kind": "result",
+   "task_key": "transcribe",
+   "message": "✓ Transcribe audio: 12 segments · 89 words · 1 chunk(s) · language English",
+   "data": null
+  },
+  {
+   "id": 342,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.0951424,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "info",
+   "task_key": null,
+   "message": "Running 2 independent task(s) in parallel: Quick summary, Analyse music",
+   "data": null
+  },
+  {
+   "id": 343,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.0987248,
+   "level": "info",
+   "agent": "insight",
+   "kind": "delegate",
+   "task_key": "summary:quick",
+   "message": "Orchestrator → Insight & Summary Agent: Quick summary",
+   "data": {
+    "reason": "quick summary"
+   }
+  },
+  {
+   "id": 344,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.1005557,
+   "level": "info",
+   "agent": "audio",
+   "kind": "delegate",
+   "task_key": "music_analysis",
+   "message": "Orchestrator → Audio & Transcription Agent: Analyse music",
+   "data": {
+    "reason": "Recording classified as music"
+   }
+  },
+  {
+   "id": 345,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.104452,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "music_analysis",
+   "message": "music_features(path=/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…, lyric_spans=[12])",
+   "data": {
+    "tool": "music_features",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f89b0f4169ee/song_echo…",
+     "lyric_spans": "[12]"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 346,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.10488,
+   "level": "debug",
+   "agent": "insight",
+   "kind": "llm",
+   "task_key": "summary:quick",
+   "message": "summary_quick · offline-heuristics · 3 ms · None→None tokens",
+   "data": {
+    "task": "summary_quick",
+    "ms": 3,
+    "model": "offline-heuristics",
+    "tokens_in": null,
+    "tokens_out": null
+   }
+  },
+  {
+   "id": 347,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.1082368,
+   "level": "info",
+   "agent": "insight",
+   "kind": "tool_call",
+   "task_key": "summary:quick",
+   "message": "db_save_artifact(recording_id=f89b0f4169ee, kind=summary, data={6}, lang=en, variant=quick, meta={3})",
+   "data": {
+    "tool": "db_save_artifact",
+    "args": {
+     "recording_id": "f89b0f4169ee",
+     "kind": "summary",
+     "data": "{6}",
+     "lang": "en",
+     "variant": "quick",
+     "meta": "{3}"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 348,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.1106677,
+   "level": "info",
+   "agent": "insight",
+   "kind": "tool_result",
+   "task_key": "summary:quick",
+   "message": "db_save_artifact ✓ kind=summary, variant=quick, lang=en",
+   "data": {
+    "tool": "db_save_artifact",
+    "ms": 2,
+    "ok": true
+   }
+  },
+  {
+   "id": 349,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.1124885,
+   "level": "info",
+   "agent": "insight",
+   "kind": "result",
+   "task_key": "summary:quick",
+   "message": "✓ Quick summary: quick summary (standard) in English",
+   "data": null
+  },
+  {
+   "id": 350,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.6740708,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "music_analysis",
+   "message": "music_features ✓ duration=126.8, tempo_bpm=99.0, tempo_confidence=0.79, key=C major, key_confidence=0.91, mode=major",
+   "data": {
+    "tool": "music_features",
+    "ms": 570,
+    "ok": true
+   }
+  },
+  {
+   "id": 351,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.6775615,
+   "level": "debug",
+   "agent": "audio",
+   "kind": "llm",
+   "task_key": "music_analysis",
+   "message": "music_describe · offline-heuristics · 3 ms · None→None tokens",
+   "data": {
+    "task": "music_describe",
+    "ms": 3,
+    "model": "offline-heuristics",
+    "tokens_in": null,
+    "tokens_out": null
+   }
+  },
+  {
+   "id": 352,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.67956,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "music_analysis",
+   "message": "db_save_artifact(recording_id=f89b0f4169ee, kind=music, data={12}, lang=en, variant=)",
+   "data": {
+    "tool": "db_save_artifact",
+    "args": {
+     "recording_id": "f89b0f4169ee",
+     "kind": "music",
+     "data": "{12}",
+     "lang": "en",
+     "variant": ""
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 353,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.682703,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "music_analysis",
+   "message": "db_save_artifact ✓ kind=music, variant=, lang=en",
+   "data": {
+    "tool": "db_save_artifact",
+    "ms": 3,
+    "ok": true
+   }
+  },
+  {
+   "id": 354,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.6861773,
+   "level": "info",
+   "agent": "audio",
+   "kind": "result",
+   "task_key": "music_analysis",
+   "message": "✓ Analyse music: 99 BPM · C major · 8 sections · lyrics extracted",
+   "data": null
+  },
+  {
+   "id": 355,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.7002738,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "info",
+   "task_key": null,
+   "message": "Running 2 independent task(s) in parallel: Build knowledge base (embeddings), Quality assurance",
+   "data": null
+  },
+  {
+   "id": 356,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.70334,
+   "level": "info",
+   "agent": "retrieval",
+   "kind": "delegate",
+   "task_key": "index",
+   "message": "Orchestrator → Knowledge & QA Agent: Build knowledge base (embeddings)",
+   "data": {
+    "reason": "Make the recording searchable"
+   }
+  },
+  {
+   "id": 357,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.7056952,
+   "level": "info",
+   "agent": "retrieval",
+   "kind": "tool_call",
+   "task_key": "index",
+   "message": "vector_index(recording_id=f89b0f4169ee, chunks=[7])",
+   "data": {
+    "tool": "vector_index",
+    "args": {
+     "recording_id": "f89b0f4169ee",
+     "chunks": "[7]"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 358,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.753638,
+   "level": "info",
+   "agent": "retrieval",
+   "kind": "delegate",
+   "task_key": "qa_check",
+   "message": "Orchestrator → Knowledge & QA Agent: Quality assurance",
+   "data": {
+    "reason": "Verify the results"
+   }
+  },
+  {
+   "id": 359,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.752748,
+   "level": "info",
+   "agent": "retrieval",
+   "kind": "tool_result",
+   "task_key": "index",
+   "message": "vector_index ✓ indexed=7, backend=hash1024, store=chromadb",
+   "data": {
+    "tool": "vector_index",
+    "ms": 46,
+    "ok": true
+   }
+  },
+  {
+   "id": 360,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.7592878,
+   "level": "info",
+   "agent": "retrieval",
+   "kind": "result",
+   "task_key": "index",
+   "message": "✓ Build knowledge base (embeddings): 7 chunks indexed (3 transcript + 4 analysis) · backend hash1024",
+   "data": null
+  },
+  {
+   "id": 361,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.7576463,
+   "level": "debug",
+   "agent": "retrieval",
+   "kind": "llm",
+   "task_key": "qa_check",
+   "message": "qa_verify · offline-heuristics · 3 ms · None→None tokens",
+   "data": {
+    "task": "qa_verify",
+    "ms": 3,
+    "model": "offline-heuristics",
+    "tokens_in": null,
+    "tokens_out": null
+   }
+  },
+  {
+   "id": 362,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.7672143,
+   "level": "debug",
+   "agent": "retrieval",
+   "kind": "llm",
+   "task_key": "qa_check",
+   "message": "qa_verify · offline-heuristics · 3 ms · None→None tokens",
+   "data": {
+    "task": "qa_verify",
+    "ms": 3,
+    "model": "offline-heuristics",
+    "tokens_in": null,
+    "tokens_out": null
+   }
+  },
+  {
+   "id": 363,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.7685597,
+   "level": "debug",
+   "agent": "retrieval",
+   "kind": "llm",
+   "task_key": "qa_check",
+   "message": "qa_verify · offline-heuristics · 3 ms · None→None tokens",
+   "data": {
+    "task": "qa_verify",
+    "ms": 3,
+    "model": "offline-heuristics",
+    "tokens_in": null,
+    "tokens_out": null
+   }
+  },
+  {
+   "id": 364,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.7698524,
+   "level": "debug",
+   "agent": "retrieval",
+   "kind": "llm",
+   "task_key": "qa_check",
+   "message": "qa_verify · offline-heuristics · 3 ms · None→None tokens",
+   "data": {
+    "task": "qa_verify",
+    "ms": 3,
+    "model": "offline-heuristics",
+    "tokens_in": null,
+    "tokens_out": null
+   }
+  },
+  {
+   "id": 365,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.7730427,
+   "level": "info",
+   "agent": "retrieval",
+   "kind": "result",
+   "task_key": "qa_check",
+   "message": "✓ Quality assurance: quality 100% · 0 error(s), 0 warning(s)",
+   "data": null
+  },
+  {
+   "id": 366,
+   "run_id": 4,
+   "recording_id": "f89b0f4169ee",
+   "ts": 1796912276.7842312,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "final",
+   "task_key": null,
+   "message": "Run completed: 6 task(s) completed. Quality score 100%. Evaluation: All requested tasks completed.",
+   "data": null
+  }
+ ],
+ "agents": {
+  "orchestrator": {
+   "name": "Orchestrator",
+   "role": "Understands the request, plans a task graph, delegates, monitors, adapts and evaluates."
+  },
+  "audio": {
+   "name": "Audio & Transcription Agent",
+   "role": "Validates audio, splits long files, transcribes with timestamps, detects language / speech-vs-music, separates speakers, analyses music."
+  },
+  "structure": {
+   "name": "Topic Structure Agent",
+   "role": "Finds topics/subtopics, chronological structure, transitions, recurring subjects and relationships."
+  },
+  "insight": {
+   "name": "Insight & Summary Agent",
+   "role": "Extracts concepts, arguments, examples, Q&A, references, action items; writes summaries; runs custom analyses."
+  },
+  "translation": {
+   "name": "Translation & Language Agent",
+   "role": "Translates transcripts and structured analysis, keeps terminology consistent, flags uncertain translations, translates questions."
+  },
+  "retrieval": {
+   "name": "Knowledge & QA Agent",
+   "role": "Builds the searchable knowledge base, retrieves evidence, verifies grounding, checks other agents' outputs and assembles reports."
+  }
+ }
+}

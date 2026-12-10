@@ -1,0 +1,601 @@
+{
+ "generated": "2026-12-10 14:17:40",
+ "scenarios": [
+  {
+   "id": 1,
+   "title": "Clean lecture, end-to-end",
+   "goal": "Full agentic pipeline on clear single-speaker speech: transcript fidelity, timestamps, summaries, QA gate.",
+   "checks": [
+    {
+     "name": "run completed",
+     "ok": true,
+     "detail": "completed"
+    },
+    {
+     "name": "WER <= 10 %",
+     "ok": true,
+     "detail": "0.0 %"
+    },
+    {
+     "name": "timestamps within 1 s of truth",
+     "ok": true,
+     "detail": "0.00s"
+    },
+    {
+     "name": "timestamps monotonic & in range",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "all four summary levels produced",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "word_error_rate_pct": 0.0,
+    "mean_timestamp_error_s": 0.0,
+    "segments": 35,
+    "tasks_done": 11,
+    "qa_score_pct": 100.0,
+    "wall_clock_s": 6.0
+   },
+   "notes": [],
+   "trace": 1,
+   "seconds": 6.5,
+   "passed": true
+  },
+  {
+   "id": 2,
+   "title": "Topic structure",
+   "goal": "Boundaries, hierarchy, transitions and recurrence compared with the known structure of the lecture.",
+   "checks": [
+    {
+     "name": "boundary recall >= 80 % (+-5 s)",
+     "ok": true,
+     "detail": "100.0"
+    },
+    {
+     "name": "transitions identified",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "every topic has subtopics or summary",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "truth_topics": 5,
+    "found_topics": 5,
+    "boundary_recall_pct": 100.0,
+    "boundary_precision_pct": 100.0,
+    "transitions": 4
+   },
+   "notes": [],
+   "trace": null,
+   "seconds": 0.0,
+   "passed": true
+  },
+  {
+   "id": 3,
+   "title": "Insight extraction & grounding",
+   "goal": "Concepts, Q&A (incl. unanswered), statistics, actions - each backed by a verbatim quote.",
+   "checks": [
+    {
+     "name": "every item carries a quote that exists in its segment",
+     "ok": true,
+     "detail": "22/22"
+    },
+    {
+     "name": "unanswered question flagged",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "statistics extracted (ten thousand / ninety five percent)",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "concept extraction found >= 3",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "items": 22,
+    "grounded_pct": 100.0,
+    "concepts": 5,
+    "qa_pairs": 2,
+    "unanswered_questions": 1,
+    "statistics": 2
+   },
+   "notes": [],
+   "trace": null,
+   "seconds": 0.0,
+   "passed": true
+  },
+  {
+   "id": 4,
+   "title": "Noisy audio & unintelligible section",
+   "goal": "The system must warn about quality and mark the gap instead of inventing words.",
+   "checks": [
+    {
+     "name": "run completed despite poor audio",
+     "ok": true,
+     "detail": "completed"
+    },
+    {
+     "name": "noise warning shown to user",
+     "ok": true,
+     "detail": "['Noticeable background noise (≈20.3 dB signal-to-noise): some words may be missed or marked unclear.']"
+    },
+    {
+     "name": "unintelligible stretch marked, not invented",
+     "ok": true,
+     "detail": "[(65.49, 80.38, '[unintelligible audio]')]"
+    },
+    {
+     "name": "no analysis text invented inside the gap",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "quality_warnings": 1,
+    "gap_segments": 1,
+    "snr_db": 20.3,
+    "uncertain_segments": 1
+   },
+   "notes": [],
+   "trace": null,
+   "seconds": 5.0,
+   "passed": true
+  },
+  {
+   "id": 5,
+   "title": "Two speakers (diarisation)",
+   "goal": "Separate Host and Guest; assignments compared with ground truth. Diarisation is experimental.",
+   "checks": [
+    {
+     "name": "two speakers detected",
+     "ok": true,
+     "detail": "['Speaker 1', 'Speaker 2']"
+    },
+    {
+     "name": "assignment accuracy >= 80 %",
+     "ok": true,
+     "detail": "100.0"
+    },
+    {
+     "name": "user can rename a speaker",
+     "ok": true,
+     "detail": ""
+    }
+   ],
+   "metrics": {
+    "speakers_found": 2,
+    "assignment_accuracy_pct": 100.0
+   },
+   "notes": [],
+   "trace": null,
+   "seconds": 2.1,
+   "passed": true
+  },
+  {
+   "id": 6,
+   "title": "Music path",
+   "goal": "Classify as music, estimate tempo/key/structure, extract lyrics; speech-only tasks must be dropped.",
+   "checks": [
+    {
+     "name": "classified as music",
+     "ok": true,
+     "detail": "music"
+    },
+    {
+     "name": "tempo within 5 %",
+     "ok": true,
+     "detail": "99.0 vs 100"
+    },
+    {
+     "name": "key estimate matches (relative major/minor counted, a known ambiguity)",
+     "ok": true,
+     "detail": "c major vs A minor"
+    },
+    {
+     "name": "structure within +-2 sections",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "speech-only tasks (topics/insights/diarize) dropped by the orchestrator after classification",
+     "ok": true,
+     "detail": "['validate_audio', 'transcribe', 'summary', 'index', 'qa_check', 'music_analysis']"
+    }
+   ],
+   "metrics": {
+    "classified_as": "music",
+    "tempo_bpm": 99.0,
+    "truth_bpm": 100,
+    "key": "C major",
+    "truth_key": "A minor",
+    "sections_found": 8,
+    "truth_sections": 8,
+    "lyric_lines": 12,
+    "plan": [
+     "validate_audio",
+     "transcribe",
+     "diarize",
+     "topics",
+     "insights",
+     "summary",
+     "summary",
+     "summary",
+     "summary",
+     "index",
+     "qa_check",
+     "music_analysis"
+    ]
+   },
+   "notes": [],
+   "trace": null,
+   "seconds": 3.3,
+   "passed": true
+  },
+  {
+   "id": 7,
+   "title": "Language detection & translation",
+   "goal": "Detect Spanish, then translate (needs an LLM provider; offline mode must say so honestly rather than fake it).",
+   "checks": [
+    {
+     "name": "language detected = Spanish",
+     "ok": true,
+     "detail": "es"
+    },
+    {
+     "name": "offline mode refuses to fake a translation",
+     "ok": true,
+     "detail": "A tool failed: Translation needs a language model. Offline mode cannot translate – add GROQ_API_KEY (free) to the .env file and restart."
+    }
+   ],
+   "metrics": {
+    "detected_language": "es"
+   },
+   "notes": [
+    "Translation quality is NOT measured offline. Deterministic structure-preservation tests run against a scripted LLM in backend/tests/test_translation_qa.py."
+   ],
+   "trace": null,
+   "seconds": 2.2,
+   "passed": true
+  },
+  {
+   "id": 8,
+   "title": "Grounded Q&A (RAG)",
+   "goal": "Answerable questions must cite the right passage; unanswerable ones must be declined (no hallucination).",
+   "checks": [
+    {
+     "name": "retrieval hit-rate >= 85 %",
+     "ok": true,
+     "detail": "8/9"
+    },
+    {
+     "name": "declines every unanswerable question",
+     "ok": true,
+     "detail": "3/3"
+    },
+    {
+     "name": "answers carry citations with timestamps",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "follow-up question rewritten into a standalone query",
+     "ok": true,
+     "detail": "And what is classification?"
+    }
+   ],
+   "metrics": {
+    "answerable_questions": 9,
+    "retrieval_hit_rate_pct": 88.9,
+    "unanswerable_questions": 3,
+    "correct_abstentions_pct": 100.0,
+    "mean_grounding_ratio": 1.0,
+    "followup_standalone": "And what is classification?"
+   },
+   "notes": [],
+   "trace": null,
+   "rows": [
+    {
+     "q": "What is machine learning?",
+     "found": true,
+     "evidence_correct": true,
+     "citations": 1,
+     "grounding": 1.0
+    },
+    {
+     "q": "What is the difference between classification and regression?",
+     "found": true,
+     "evidence_correct": true,
+     "citations": 2,
+     "grounding": 1.0
+    },
+    {
+     "q": "What accuracy did the spam filter reach?",
+     "found": true,
+     "evidence_correct": true,
+     "citations": 1,
+     "grounding": 1.0
+    },
+    {
+     "q": "What is the difference between clustering and classification?",
+     "found": true,
+     "evidence_correct": true,
+     "citations": 2,
+     "grounding": 1.0
+    },
+    {
+     "q": "How does a neural network learn?",
+     "found": false,
+     "evidence_correct": false,
+     "citations": 0,
+     "grounding": 1
+    },
+    {
+     "q": "What homework was assigned?",
+     "found": true,
+     "evidence_correct": true,
+     "citations": 1,
+     "grounding": 1.0
+    },
+    {
+     "q": "Which book was recommended?",
+     "found": true,
+     "evidence_correct": true,
+     "citations": 1,
+     "grounding": 1.0
+    },
+    {
+     "q": "What are the arguments about neural networks being black boxes?",
+     "found": true,
+     "evidence_correct": true,
+     "citations": 3,
+     "grounding": 1.0
+    },
+    {
+     "q": "How much data is enough?",
+     "found": true,
+     "evidence_correct": true,
+     "citations": 3,
+     "grounding": 1.0
+    }
+   ],
+   "seconds": 0.4,
+   "passed": true
+  },
+  {
+   "id": 9,
+   "title": "Dynamic planning, reuse & mid-run amendment",
+   "goal": "Narrow requests skip unneeded work, finished work is reused, and the plan changes when the user changes their mind.",
+   "checks": [
+    {
+     "name": "narrow request does not redo transcription/topics",
+     "ok": true,
+     "detail": "['validate_audio', 'transcribe', 'insights', 'index']"
+    },
+    {
+     "name": "new work limited to what was asked",
+     "ok": true,
+     "detail": "['custom_analysis', 'qa_check']"
+    },
+    {
+     "name": "run pauses at review checkpoint",
+     "ok": true,
+     "detail": "awaiting_approval"
+    },
+    {
+     "name": "amendment consumed and plan updated",
+     "ok": true,
+     "detail": "replans=1"
+    },
+    {
+     "name": "run completes after approval",
+     "ok": true,
+     "detail": "completed"
+    },
+    {
+     "name": "ambiguous request triggers a clarifying question",
+     "ok": true,
+     "detail": "Which language should I translate into?"
+    }
+   ],
+   "metrics": {
+    "tasks_reused_in_narrow_request": 4,
+    "tasks_executed_in_narrow_request": 2,
+    "replans_after_amendment": 1
+   },
+   "notes": [],
+   "trace": null,
+   "seconds": 6.9,
+   "passed": true
+  },
+  {
+   "id": 10,
+   "title": "Failure injection & recovery",
+   "goal": "Transient tool errors are retried; permanent vector-store failure degrades to keyword search; total failure is reported honestly.",
+   "checks": [
+    {
+     "name": "transient tool failure recovered by retry",
+     "ok": true,
+     "detail": "attempts=1 tools=[('audio_split', False), ('audio_split', True), ('speech_to_text', True), ('db_save_segments', True)]"
+    },
+    {
+     "name": "vector DB outage -> keyword fallback still answers",
+     "ok": true,
+     "detail": "['Vector search failed (Vector DB down (vector_search)); switching to keyword search']"
+    },
+    {
+     "name": "permanent failure is reported, not hidden",
+     "ok": true,
+     "detail": "completed_with_errors"
+    },
+    {
+     "name": "dependent tasks are blocked rather than run on missing data",
+     "ok": true,
+     "detail": "['diarize', 'topics', 'insights', 'summary', 'summary', 'summary', 'summary', 'index', 'qa_check']"
+    },
+    {
+     "name": "retry after the fault clears completes only the failed work",
+     "ok": true,
+     "detail": "completed"
+    }
+   ],
+   "metrics": {
+    "transient_attempts": 1,
+    "fallback_events": 2
+   },
+   "notes": [],
+   "trace": null,
+   "seconds": 5.6,
+   "passed": true
+  },
+  {
+   "id": 11,
+   "title": "Human feedback, corrections, exports & cross-recording search",
+   "goal": "Corrections invalidate only dependent analyses; exports need approval; search spans recordings.",
+   "checks": [
+    {
+     "name": "correction accepted and analyses marked stale",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "re-analysis completes; unaffected work reused",
+     "ok": true,
+     "detail": "redone=['topics', 'insights', 'summary', 'summary', 'summary', 'summary', 'index', 'qa_check'] reused=['validate_audio', 'transcribe']"
+    },
+    {
+     "name": "correction visible in later answers",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "feedback stored",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "PDF export valid",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "DOCX export valid",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "TXT export valid",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "cross-recording search ranks the right recording first",
+     "ok": true,
+     "detail": "Interview: Remote Work (two speakers)"
+    }
+   ],
+   "metrics": {
+    "export_bytes": {
+     "pdf": 131915,
+     "docx": 39857,
+     "txt": 15130
+    },
+    "tasks_redone": 8,
+    "tasks_reused": 2
+   },
+   "notes": [],
+   "trace": null,
+   "seconds": 2.5,
+   "passed": true
+  }
+ ],
+ "mode": "offline",
+ "provider": {
+  "kind": "offline",
+  "label": "Offline mode (no API key)",
+  "chat_model": "",
+  "stt_model": "",
+  "llm": false,
+  "stt": false,
+  "translation": false,
+  "offline": true,
+  "stt_samples_only": true
+ },
+ "embeddings": "hash1024",
+ "summary": {
+  "scenarios_passed": 11,
+  "scenarios": 11,
+  "checks_passed": 49,
+  "checks": 49
+ },
+ "tool_stats": {
+  "audio_probe": {
+   "calls": 8,
+   "ok": 8
+  },
+  "audio_check": {
+   "calls": 8,
+   "ok": 8
+  },
+  "audio_profile": {
+   "calls": 8,
+   "ok": 8
+  },
+  "audio_split": {
+   "calls": 10,
+   "ok": 8
+  },
+  "speech_to_text": {
+   "calls": 10,
+   "ok": 10
+  },
+  "db_save_segments": {
+   "calls": 8,
+   "ok": 8
+  },
+  "speaker_cluster": {
+   "calls": 7,
+   "ok": 7
+  },
+  "db_save_artifact": {
+   "calls": 51,
+   "ok": 51
+  },
+  "vector_index": {
+   "calls": 9,
+   "ok": 9
+  },
+  "vector_search": {
+   "calls": 1,
+   "ok": 1
+  },
+  "find_numbers": {
+   "calls": 1,
+   "ok": 1
+  },
+  "translate_text": {
+   "calls": 1,
+   "ok": 0
+  },
+  "audio_extract": {
+   "calls": 2,
+   "ok": 2
+  },
+  "music_features": {
+   "calls": 1,
+   "ok": 1
+  }
+ }
+}

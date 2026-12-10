@@ -1,0 +1,53 @@
+{
+ "title": "La fotosíntesis (clase en español)",
+ "language": "es",
+ "audio_type": "speech",
+ "duration": 39.96,
+ "segments": [
+  {
+   "start": 0.5,
+   "end": 7.74,
+   "text": "Hoy vamos a hablar de la fotosíntesis, el proceso mediante el cual las plantas producen su alimento."
+  },
+  {
+   "start": 8.09,
+   "end": 13.75,
+   "text": "Las plantas absorben la luz del sol con una sustancia verde llamada clorofila."
+  },
+  {
+   "start": 14.1,
+   "end": 20.12,
+   "text": "Con esa energía transforman el agua y el dióxido de carbono en glucosa y oxígeno."
+  },
+  {
+   "start": 21.22,
+   "end": 26.7,
+   "text": "La fotosíntesis es muy importante porque produce el oxígeno que respiramos."
+  },
+  {
+   "start": 27.05,
+   "end": 33.25,
+   "text": "Además, las plantas son la base de casi todas las cadenas alimentarias del planeta."
+  },
+  {
+   "start": 33.6,
+   "end": 38.86,
+   "text": "Para la próxima clase, lean el capítulo cinco del libro de biología."
+  }
+ ],
+ "topics": [
+  {
+   "title": "La fotosíntesis",
+   "start": 0.5,
+   "end": 20.12
+  },
+  {
+   "title": "Importancia para la vida",
+   "start": 21.22,
+   "end": 38.86
+  }
+ ],
+ "qa": [],
+ "file": "clase_fotosintesis_es.mp3",
+ "sha1": "3bf693e439172e042c30a57276563b4c412fd1a1"
+}

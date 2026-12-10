@@ -1,0 +1,1020 @@
+{
+ "id": 26,
+ "recording_id": "f9b0368753ca",
+ "request": "Analyze this recording fully.",
+ "status": "completed_with_errors",
+ "understanding": "Run a full analysis of the recording",
+ "question": null,
+ "options": {
+  "fresh": true,
+  "checkpoint": false
+ },
+ "amendments": [],
+ "summary": {
+  "text": "1 task(s) completed, 1 failed, 9 skipped.",
+  "evaluation": {
+   "satisfied": false,
+   "comment": "1 task(s) failed: Transcribe audio"
+  },
+  "warnings": [],
+  "failed": [
+   {
+    "title": "Transcribe audio",
+    "error": "Could not prepare the audio for transcription: Disk unavailable (audio_split)"
+   }
+  ]
+ },
+ "replans": 0,
+ "created_at": 1796912290.1419778,
+ "finished_at": 1796912290.7078862,
+ "tasks": [
+  {
+   "id": 89,
+   "run_id": 26,
+   "key": "validate_audio",
+   "type": "validate_audio",
+   "agent": "audio",
+   "title": "Validate & profile audio",
+   "params": {},
+   "deps": [],
+   "status": "done",
+   "attempts": 1,
+   "result": {
+    "summary": "MP3 · 00:40 · 22050 Hz · classified as speech",
+    "audio_type": "speech",
+    "issues": [],
+    "decision": "signal heuristics: speech-likeness 0.98 → speech",
+    "warnings": []
+   },
+   "error": null,
+   "tools": [
+    {
+     "tool": "audio_probe",
+     "ok": true,
+     "ms": 70
+    },
+    {
+     "tool": "audio_check",
+     "ok": true,
+     "ms": 181
+    },
+    {
+     "tool": "audio_profile",
+     "ok": true,
+     "ms": 151
+    }
+   ],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Needed by transcribe",
+   "origin": "prerequisite",
+   "started_at": 1796912290.2337384,
+   "finished_at": 1796912290.6554828,
+   "progress": 1.0
+  },
+  {
+   "id": 90,
+   "run_id": 26,
+   "key": "transcribe",
+   "type": "transcribe",
+   "agent": "audio",
+   "title": "Transcribe audio",
+   "params": {},
+   "deps": [
+    "validate_audio"
+   ],
+   "status": "failed",
+   "attempts": 1,
+   "result": {
+    "summary": "Could not prepare the audio for transcription: Disk unavailable (audio_split)",
+    "hint": null,
+    "warnings": []
+   },
+   "error": "Could not prepare the audio for transcription: Disk unavailable (audio_split)",
+   "tools": [
+    {
+     "tool": "audio_split",
+     "ok": false,
+     "ms": 1
+    }
+   ],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "A transcript is needed for everything else",
+   "origin": "plan",
+   "started_at": 1796912290.6644325,
+   "finished_at": 1796912290.6706786,
+   "progress": 0.0
+  },
+  {
+   "id": 91,
+   "run_id": 26,
+   "key": "diarize",
+   "type": "diarize",
+   "agent": "audio",
+   "title": "Separate speakers",
+   "params": {},
+   "deps": [
+    "transcribe"
+   ],
+   "status": "blocked",
+   "attempts": 0,
+   "result": {
+    "summary": "Not run because “transcribe” did not complete"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Label speakers in the transcript",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912290.6780121,
+   "progress": 0.0
+  },
+  {
+   "id": 92,
+   "run_id": 26,
+   "key": "topics",
+   "type": "topics",
+   "agent": "structure",
+   "title": "Detect topics & structure",
+   "params": {},
+   "deps": [
+    "transcribe",
+    "diarize"
+   ],
+   "status": "blocked",
+   "attempts": 0,
+   "result": {
+    "summary": "Not run because “transcribe” did not complete"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Find the structure of the discussion",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912290.6809552,
+   "progress": 0.0
+  },
+  {
+   "id": 93,
+   "run_id": 26,
+   "key": "insights",
+   "type": "insights",
+   "agent": "insight",
+   "title": "Extract key information",
+   "params": {},
+   "deps": [
+    "transcribe",
+    "diarize",
+    "topics"
+   ],
+   "status": "blocked",
+   "attempts": 0,
+   "result": {
+    "summary": "Not run because “transcribe” did not complete"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Extract concepts, arguments, examples, Q&A and action items",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912290.6836066,
+   "progress": 0.0
+  },
+  {
+   "id": 94,
+   "run_id": 26,
+   "key": "summary:detailed",
+   "type": "summary",
+   "agent": "insight",
+   "title": "Detailed summary",
+   "params": {
+    "variant": "detailed",
+    "level": "standard",
+    "focus": ""
+   },
+   "deps": [
+    "transcribe",
+    "diarize",
+    "topics"
+   ],
+   "status": "blocked",
+   "attempts": 0,
+   "result": {
+    "summary": "Not run because “transcribe” did not complete"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "detailed summary",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912290.6860654,
+   "progress": 0.0
+  },
+  {
+   "id": 95,
+   "run_id": 26,
+   "key": "summary:quick",
+   "type": "summary",
+   "agent": "insight",
+   "title": "Quick summary",
+   "params": {
+    "variant": "quick",
+    "level": "standard",
+    "focus": ""
+   },
+   "deps": [
+    "transcribe",
+    "diarize"
+   ],
+   "status": "blocked",
+   "attempts": 0,
+   "result": {
+    "summary": "Not run because “transcribe” did not complete"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "quick summary",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912290.6885085,
+   "progress": 0.0
+  },
+  {
+   "id": 96,
+   "run_id": 26,
+   "key": "summary:sections",
+   "type": "summary",
+   "agent": "insight",
+   "title": "Sections summary",
+   "params": {
+    "variant": "sections",
+    "level": "standard",
+    "focus": ""
+   },
+   "deps": [
+    "transcribe",
+    "topics",
+    "diarize"
+   ],
+   "status": "blocked",
+   "attempts": 0,
+   "result": {
+    "summary": "Not run because “transcribe” did not complete"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "sections summary",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912290.690824,
+   "progress": 0.0
+  },
+  {
+   "id": 97,
+   "run_id": 26,
+   "key": "summary:takeaways",
+   "type": "summary",
+   "agent": "insight",
+   "title": "Takeaways summary",
+   "params": {
+    "variant": "takeaways",
+    "level": "standard",
+    "focus": ""
+   },
+   "deps": [
+    "transcribe",
+    "diarize",
+    "topics"
+   ],
+   "status": "blocked",
+   "attempts": 0,
+   "result": {
+    "summary": "Not run because “transcribe” did not complete"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "takeaways summary",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912290.6932492,
+   "progress": 0.0
+  },
+  {
+   "id": 98,
+   "run_id": 26,
+   "key": "index",
+   "type": "index",
+   "agent": "retrieval",
+   "title": "Build knowledge base (embeddings)",
+   "params": {},
+   "deps": [
+    "transcribe",
+    "diarize",
+    "topics",
+    "insights",
+    "summary:quick",
+    "summary:detailed",
+    "summary:sections",
+    "summary:takeaways"
+   ],
+   "status": "blocked",
+   "attempts": 0,
+   "result": {
+    "summary": "Not run because “transcribe” did not complete"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Make the recording searchable",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912290.6956983,
+   "progress": 0.0
+  },
+  {
+   "id": 99,
+   "run_id": 26,
+   "key": "qa_check",
+   "type": "qa_check",
+   "agent": "retrieval",
+   "title": "Quality assurance",
+   "params": {},
+   "deps": [
+    "validate_audio",
+    "transcribe",
+    "diarize",
+    "topics",
+    "insights",
+    "summary:quick",
+    "summary:detailed",
+    "summary:sections",
+    "summary:takeaways"
+   ],
+   "status": "blocked",
+   "attempts": 0,
+   "result": {
+    "summary": "Not run because “transcribe” did not complete"
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Verify the results",
+   "origin": "plan",
+   "started_at": null,
+   "finished_at": 1796912290.6983263,
+   "progress": 0.0
+  }
+ ],
+ "progress": 1.0,
+ "events": [
+  {
+   "id": 799,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.146086,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "request",
+   "task_key": null,
+   "message": "User request: Analyze this recording fully.",
+   "data": null
+  },
+  {
+   "id": 800,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.176912,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "info",
+   "task_key": null,
+   "message": "Planning: asking the planner which tasks are needed",
+   "data": null
+  },
+  {
+   "id": 801,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2085662,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan",
+   "task_key": null,
+   "message": "Plan (rules): Run a full analysis of the recording",
+   "data": {
+    "tasks": [
+     {
+      "key": "validate_audio",
+      "title": "Validate & profile audio",
+      "deps": [],
+      "status": "pending",
+      "reason": "Needed by transcribe"
+     },
+     {
+      "key": "transcribe",
+      "title": "Transcribe audio",
+      "deps": [
+       "validate_audio"
+      ],
+      "status": "pending",
+      "reason": "A transcript is needed for everything else"
+     },
+     {
+      "key": "diarize",
+      "title": "Separate speakers",
+      "deps": [
+       "transcribe"
+      ],
+      "status": "pending",
+      "reason": "Label speakers in the transcript"
+     },
+     {
+      "key": "topics",
+      "title": "Detect topics & structure",
+      "deps": [
+       "transcribe",
+       "diarize"
+      ],
+      "status": "pending",
+      "reason": "Find the structure of the discussion"
+     },
+     {
+      "key": "insights",
+      "title": "Extract key information",
+      "deps": [
+       "transcribe",
+       "diarize",
+       "topics"
+      ],
+      "status": "pending",
+      "reason": "Extract concepts, arguments, examples, Q&A and action items"
+     },
+     {
+      "key": "summary:detailed",
+      "title": "Detailed summary",
+      "deps": [
+       "transcribe",
+       "diarize",
+       "topics"
+      ],
+      "status": "pending",
+      "reason": "detailed summary"
+     },
+     {
+      "key": "summary:quick",
+      "title": "Quick summary",
+      "deps": [
+       "transcribe",
+       "diarize"
+      ],
+      "status": "pending",
+      "reason": "quick summary"
+     },
+     {
+      "key": "summary:sections",
+      "title": "Sections summary",
+      "deps": [
+       "transcribe",
+       "topics",
+       "diarize"
+      ],
+      "status": "pending",
+      "reason": "sections summary"
+     },
+     {
+      "key": "summary:takeaways",
+      "title": "Takeaways summary",
+      "deps": [
+       "transcribe",
+       "diarize",
+       "topics"
+      ],
+      "status": "pending",
+      "reason": "takeaways summary"
+     },
+     {
+      "key": "index",
+      "title": "Build knowledge base (embeddings)",
+      "deps": [
+       "transcribe",
+       "diarize",
+       "topics",
+       "insights",
+       "summary:quick",
+       "summary:detailed",
+       "summary:sections",
+       "summary:takeaways"
+      ],
+      "status": "pending",
+      "reason": "Make the recording searchable"
+     },
+     {
+      "key": "qa_check",
+      "title": "Quality assurance",
+      "deps": [
+       "validate_audio",
+       "transcribe",
+       "diarize",
+       "topics",
+       "insights",
+       "summary:quick",
+       "summary:detailed",
+       "summary:sections",
+       "summary:takeaways"
+      ],
+      "status": "pending",
+      "reason": "Verify the results"
+     }
+    ]
+   }
+  },
+  {
+   "id": 802,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2109048,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "validate_audio",
+   "message": "+ Validate & profile audio  (prerequisite)",
+   "data": null
+  },
+  {
+   "id": 803,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2131789,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "transcribe",
+   "message": "+ Transcribe audio ← needs validate_audio",
+   "data": null
+  },
+  {
+   "id": 804,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2148492,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "diarize",
+   "message": "+ Separate speakers ← needs transcribe",
+   "data": null
+  },
+  {
+   "id": 805,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2166736,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "topics",
+   "message": "+ Detect topics & structure ← needs transcribe, diarize",
+   "data": null
+  },
+  {
+   "id": 806,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2182994,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "insights",
+   "message": "+ Extract key information ← needs transcribe, diarize, topics",
+   "data": null
+  },
+  {
+   "id": 807,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2199614,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "summary:detailed",
+   "message": "+ Detailed summary ← needs transcribe, diarize, topics",
+   "data": null
+  },
+  {
+   "id": 808,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2216709,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "summary:quick",
+   "message": "+ Quick summary ← needs transcribe, diarize",
+   "data": null
+  },
+  {
+   "id": 809,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.223588,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "summary:sections",
+   "message": "+ Sections summary ← needs transcribe, topics, diarize",
+   "data": null
+  },
+  {
+   "id": 810,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.225323,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "summary:takeaways",
+   "message": "+ Takeaways summary ← needs transcribe, diarize, topics",
+   "data": null
+  },
+  {
+   "id": 811,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2269924,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "index",
+   "message": "+ Build knowledge base (embeddings) ← needs transcribe, diarize, topics, insights, summary:quick, summary:detailed, summary:sections, summary:takeaways",
+   "data": null
+  },
+  {
+   "id": 812,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2287736,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "qa_check",
+   "message": "+ Quality assurance ← needs validate_audio, transcribe, diarize, topics, insights, summary:quick, summary:detailed, summary:sections, summary:takeaways",
+   "data": null
+  },
+  {
+   "id": 813,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2360735,
+   "level": "info",
+   "agent": "audio",
+   "kind": "delegate",
+   "task_key": "validate_audio",
+   "message": "Orchestrator → Audio & Transcription Agent: Validate & profile audio",
+   "data": {
+    "reason": "Needed by transcribe"
+   }
+  },
+  {
+   "id": 814,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.2391336,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "audio_probe(path=/tmp/audiomind_eval_w8yyhp30/uploads/f9b0368753ca/clase_fot…)",
+   "data": {
+    "tool": "audio_probe",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f9b0368753ca/clase_fot…"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 815,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.3099716,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "audio_probe ✓ duration=40.019592, format=mp3, codec=mp3, sample_rate=22050, channels=1, bitrate=64050",
+   "data": {
+    "tool": "audio_probe",
+    "ms": 70,
+    "ok": true
+   }
+  },
+  {
+   "id": 816,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.3141158,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "audio_check(path=/tmp/audiomind_eval_w8yyhp30/uploads/f9b0368753ca/clase_fot…, header_duration=40.019592)",
+   "data": {
+    "tool": "audio_check",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f9b0368753ca/clase_fot…",
+     "header_duration": "40.019592"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 817,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.495797,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "audio_check ✓ decoded_duration=39.943356, errors=[0], n_errors=0, truncated=False, ok=True",
+   "data": {
+    "tool": "audio_check",
+    "ms": 181,
+    "ok": true
+   }
+  },
+  {
+   "id": 818,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.4999452,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "validate_audio",
+   "message": "audio_profile(path=/tmp/audiomind_eval_w8yyhp30/uploads/f9b0368753ca/clase_fot…)",
+   "data": {
+    "tool": "audio_profile",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f9b0368753ca/clase_fot…"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 819,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.651721,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "validate_audio",
+   "message": "audio_profile ✓ speechiness=0.979330774365821, window_scores=[2], speech_windows=1.0, music_windows=0.0, loudness_db=-21.1, snr_db=103.3",
+   "data": {
+    "tool": "audio_profile",
+    "ms": 151,
+    "ok": true
+   }
+  },
+  {
+   "id": 820,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6568148,
+   "level": "info",
+   "agent": "audio",
+   "kind": "result",
+   "task_key": "validate_audio",
+   "message": "✓ Validate & profile audio: MP3 · 00:40 · 22050 Hz · classified as speech",
+   "data": null
+  },
+  {
+   "id": 821,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6661825,
+   "level": "info",
+   "agent": "audio",
+   "kind": "delegate",
+   "task_key": "transcribe",
+   "message": "Orchestrator → Audio & Transcription Agent: Transcribe audio",
+   "data": {
+    "reason": "A transcript is needed for everything else"
+   }
+  },
+  {
+   "id": 822,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6681714,
+   "level": "info",
+   "agent": "audio",
+   "kind": "tool_call",
+   "task_key": "transcribe",
+   "message": "audio_split(path=/tmp/audiomind_eval_w8yyhp30/uploads/f9b0368753ca/clase_fot…, duration=40.019592, target=600.0, out_dir=/tmp/audiom)",
+   "data": {
+    "tool": "audio_split",
+    "args": {
+     "path": "/tmp/audiomind_eval_w8yyhp30/uploads/f9b0368753ca/clase_fot…",
+     "duration": "40.019592",
+     "target": "600.0",
+     "out_dir": "/tmp/audiomind_eval_w8yyhp30/chunks/f9b0368753ca"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 823,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6696403,
+   "level": "warn",
+   "agent": "audio",
+   "kind": "tool_result",
+   "task_key": "transcribe",
+   "message": "audio_split ✗ Disk unavailable (audio_split)",
+   "data": {
+    "tool": "audio_split",
+    "ms": 1,
+    "ok": false,
+    "transient": false
+   }
+  },
+  {
+   "id": 824,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.672428,
+   "level": "error",
+   "agent": "audio",
+   "kind": "error",
+   "task_key": "transcribe",
+   "message": "✗ Transcribe audio failed: Could not prepare the audio for transcription: Disk unavailable (audio_split)",
+   "data": null
+  },
+  {
+   "id": 825,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6798656,
+   "level": "warn",
+   "agent": "audio",
+   "kind": "skip",
+   "task_key": "diarize",
+   "message": "Separate speakers skipped: it depends on “transcribe” which did not complete",
+   "data": null
+  },
+  {
+   "id": 826,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6825864,
+   "level": "warn",
+   "agent": "structure",
+   "kind": "skip",
+   "task_key": "topics",
+   "message": "Detect topics & structure skipped: it depends on “transcribe” which did not complete",
+   "data": null
+  },
+  {
+   "id": 827,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6849778,
+   "level": "warn",
+   "agent": "insight",
+   "kind": "skip",
+   "task_key": "insights",
+   "message": "Extract key information skipped: it depends on “transcribe” which did not complete",
+   "data": null
+  },
+  {
+   "id": 828,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6874962,
+   "level": "warn",
+   "agent": "insight",
+   "kind": "skip",
+   "task_key": "summary:detailed",
+   "message": "Detailed summary skipped: it depends on “transcribe” which did not complete",
+   "data": null
+  },
+  {
+   "id": 829,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6897905,
+   "level": "warn",
+   "agent": "insight",
+   "kind": "skip",
+   "task_key": "summary:quick",
+   "message": "Quick summary skipped: it depends on “transcribe” which did not complete",
+   "data": null
+  },
+  {
+   "id": 830,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.692287,
+   "level": "warn",
+   "agent": "insight",
+   "kind": "skip",
+   "task_key": "summary:sections",
+   "message": "Sections summary skipped: it depends on “transcribe” which did not complete",
+   "data": null
+  },
+  {
+   "id": 831,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6946511,
+   "level": "warn",
+   "agent": "insight",
+   "kind": "skip",
+   "task_key": "summary:takeaways",
+   "message": "Takeaways summary skipped: it depends on “transcribe” which did not complete",
+   "data": null
+  },
+  {
+   "id": 832,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6971235,
+   "level": "warn",
+   "agent": "retrieval",
+   "kind": "skip",
+   "task_key": "index",
+   "message": "Build knowledge base (embeddings) skipped: it depends on “transcribe” which did not complete",
+   "data": null
+  },
+  {
+   "id": 833,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.6997898,
+   "level": "warn",
+   "agent": "retrieval",
+   "kind": "skip",
+   "task_key": "qa_check",
+   "message": "Quality assurance skipped: it depends on “transcribe” which did not complete",
+   "data": null
+  },
+  {
+   "id": 834,
+   "run_id": 26,
+   "recording_id": "f9b0368753ca",
+   "ts": 1796912290.710288,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "final",
+   "task_key": null,
+   "message": "Run completed_with_errors: 1 task(s) completed, 1 failed, 9 skipped. Evaluation: 1 task(s) failed: Transcribe audio",
+   "data": null
+  }
+ ],
+ "agents": {
+  "orchestrator": {
+   "name": "Orchestrator",
+   "role": "Understands the request, plans a task graph, delegates, monitors, adapts and evaluates."
+  },
+  "audio": {
+   "name": "Audio & Transcription Agent",
+   "role": "Validates audio, splits long files, transcribes with timestamps, detects language / speech-vs-music, separates speakers, analyses music."
+  },
+  "structure": {
+   "name": "Topic Structure Agent",
+   "role": "Finds topics/subtopics, chronological structure, transitions, recurring subjects and relationships."
+  },
+  "insight": {
+   "name": "Insight & Summary Agent",
+   "role": "Extracts concepts, arguments, examples, Q&A, references, action items; writes summaries; runs custom analyses."
+  },
+  "translation": {
+   "name": "Translation & Language Agent",
+   "role": "Translates transcripts and structured analysis, keeps terminology consistent, flags uncertain translations, translates questions."
+  },
+  "retrieval": {
+   "name": "Knowledge & QA Agent",
+   "role": "Builds the searchable knowledge base, retrieves evidence, verifies grounding, checks other agents' outputs and assembles reports."
+  }
+ }
+}

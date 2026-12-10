@@ -1,0 +1,14 @@
+# One-click deploy: https://render.com/deploy?repo=https://github.com/JonathanRSam/AudioMind
+services:
+  - type: web
+    name: audiomind
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/ping
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false            # Render asks you to paste it during setup
+      - key: AUDIOMIND_ACCESS_PASSWORD
+        generateValue: true    # protects your uploads; shown in the Render dashboard
+      - key: AUDIOMIND_DATA_DIR
+        value: /tmp/audiomind-data

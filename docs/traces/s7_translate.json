@@ -1,0 +1,358 @@
+{
+ "id": 6,
+ "recording_id": "036646462a66",
+ "request": "Translate the transcript into English",
+ "status": "completed_with_errors",
+ "understanding": "Translate the recording's content",
+ "question": null,
+ "options": {
+  "checkpoint": false
+ },
+ "amendments": [],
+ "summary": {
+  "text": "0 task(s) completed, 2 reused from earlier work, 1 failed.",
+  "evaluation": {
+   "satisfied": false,
+   "comment": "1 task(s) failed: Translate transcript → English"
+  },
+  "warnings": [],
+  "failed": [
+   {
+    "title": "Translate transcript → English",
+    "error": "A tool failed: Translation needs a language model. Offline mode cannot translate – add GROQ_API_KEY (free) to the .env file and restart."
+   }
+  ]
+ },
+ "replans": 0,
+ "created_at": 1796912278.901445,
+ "finished_at": 1796912278.9681764,
+ "tasks": [
+  {
+   "id": 57,
+   "run_id": 6,
+   "key": "validate_audio",
+   "type": "validate_audio",
+   "agent": "audio",
+   "title": "Validate & profile audio",
+   "params": {},
+   "deps": [],
+   "status": "skipped",
+   "attempts": 0,
+   "result": {
+    "summary": "File already validated",
+    "reused": true
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Needed by transcribe",
+   "origin": "prerequisite",
+   "started_at": null,
+   "finished_at": 1796912278.9337459,
+   "progress": 0.0
+  },
+  {
+   "id": 58,
+   "run_id": 6,
+   "key": "transcribe",
+   "type": "transcribe",
+   "agent": "audio",
+   "title": "Transcribe audio",
+   "params": {},
+   "deps": [
+    "validate_audio"
+   ],
+   "status": "skipped",
+   "attempts": 0,
+   "result": {
+    "summary": "Reusing existing transcript (6 segments)",
+    "reused": true
+   },
+   "error": null,
+   "tools": [],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Needed by translate_transcript",
+   "origin": "prerequisite",
+   "started_at": null,
+   "finished_at": 1796912278.937188,
+   "progress": 0.0
+  },
+  {
+   "id": 59,
+   "run_id": 6,
+   "key": "translate_transcript:en",
+   "type": "translate_transcript",
+   "agent": "translation",
+   "title": "Translate transcript → English",
+   "params": {
+    "lang": "en"
+   },
+   "deps": [
+    "transcribe"
+   ],
+   "status": "failed",
+   "attempts": 1,
+   "result": {
+    "summary": "A tool failed: Translation needs a language model. Offline mode cannot translate – add GROQ_API_KEY (free) to the .env file and restart.",
+    "hint": null,
+    "warnings": []
+   },
+   "error": "A tool failed: Translation needs a language model. Offline mode cannot translate – add GROQ_API_KEY (free) to the .env file and restart.",
+   "tools": [
+    {
+     "tool": "translate_text",
+     "ok": false,
+     "ms": 2
+    }
+   ],
+   "requires_approval": false,
+   "approval": null,
+   "reason": "Translation requested",
+   "origin": "plan",
+   "started_at": 1796912278.9482243,
+   "finished_at": 1796912278.9601011,
+   "progress": 0.0
+  }
+ ],
+ "progress": 1.0,
+ "events": [
+  {
+   "id": 460,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.903939,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "request",
+   "task_key": null,
+   "message": "User request: Translate the transcript into English",
+   "data": null
+  },
+  {
+   "id": 461,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.928207,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "info",
+   "task_key": null,
+   "message": "Planning: asking the planner which tasks are needed",
+   "data": null
+  },
+  {
+   "id": 462,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.935882,
+   "level": "info",
+   "agent": "audio",
+   "kind": "reuse",
+   "task_key": "validate_audio",
+   "message": "Validate & profile audio: File already validated",
+   "data": null
+  },
+  {
+   "id": 463,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.9389634,
+   "level": "info",
+   "agent": "audio",
+   "kind": "reuse",
+   "task_key": "transcribe",
+   "message": "Transcribe audio: Reusing existing transcript (6 segments)",
+   "data": null
+  },
+  {
+   "id": 464,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.9430466,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan",
+   "task_key": null,
+   "message": "Plan (rules): Translate the recording's content",
+   "data": {
+    "tasks": [
+     {
+      "key": "validate_audio",
+      "title": "Validate & profile audio",
+      "deps": [],
+      "status": "skipped",
+      "reason": "Needed by transcribe"
+     },
+     {
+      "key": "transcribe",
+      "title": "Transcribe audio",
+      "deps": [
+       "validate_audio"
+      ],
+      "status": "skipped",
+      "reason": "Needed by translate_transcript"
+     },
+     {
+      "key": "translate_transcript:en",
+      "title": "Translate transcript → English",
+      "deps": [
+       "transcribe"
+      ],
+      "status": "pending",
+      "reason": "Translation requested"
+     }
+    ]
+   }
+  },
+  {
+   "id": 465,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.9447615,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "plan_task",
+   "task_key": "translate_transcript:en",
+   "message": "+ Translate transcript → English ← needs transcribe",
+   "data": null
+  },
+  {
+   "id": 466,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.9498081,
+   "level": "info",
+   "agent": "translation",
+   "kind": "delegate",
+   "task_key": "translate_transcript:en",
+   "message": "Orchestrator → Translation & Language Agent: Translate transcript → English",
+   "data": {
+    "reason": "Translation requested"
+   }
+  },
+  {
+   "id": 467,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.9528491,
+   "level": "info",
+   "agent": "translation",
+   "kind": "handoff",
+   "task_key": "translate_transcript:en",
+   "message": "Audio Agent → Translation Agent: 6 segments with preserved timestamps and speaker labels → English",
+   "data": {
+    "from_agent": "Audio Agent",
+    "to_agent": "Translation Agent"
+   }
+  },
+  {
+   "id": 468,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.9561875,
+   "level": "info",
+   "agent": "translation",
+   "kind": "tool_call",
+   "task_key": "translate_transcript:en",
+   "message": "translate_text(texts=[6], tgt=en, src=es, glossary={0}, kind=transcript segments)",
+   "data": {
+    "tool": "translate_text",
+    "args": {
+     "texts": "[6]",
+     "tgt": "en",
+     "src": "es",
+     "glossary": "{0}",
+     "kind": "transcript segments"
+    },
+    "attempt": 1
+   }
+  },
+  {
+   "id": 469,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.9578054,
+   "level": "debug",
+   "agent": "translation",
+   "kind": "llm",
+   "task_key": "translate_transcript:en",
+   "message": "translate · offline-heuristics · 3 ms · None→None tokens",
+   "data": {
+    "task": "translate",
+    "ms": 3,
+    "model": "offline-heuristics",
+    "tokens_in": null,
+    "tokens_out": null
+   }
+  },
+  {
+   "id": 470,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.959121,
+   "level": "warn",
+   "agent": "translation",
+   "kind": "tool_result",
+   "task_key": "translate_transcript:en",
+   "message": "translate_text ✗ ProviderUnavailable: Translation needs a language model. Offline mode cannot translate – add GROQ_API_KEY (free) to the .env file and restart.",
+   "data": {
+    "tool": "translate_text",
+    "ms": 2,
+    "ok": false,
+    "transient": false
+   }
+  },
+  {
+   "id": 471,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.96125,
+   "level": "error",
+   "agent": "translation",
+   "kind": "error",
+   "task_key": "translate_transcript:en",
+   "message": "✗ Translate transcript → English failed: A tool failed: Translation needs a language model. Offline mode cannot translate – add GROQ_API_KEY (free) to the .env file and restart.",
+   "data": null
+  },
+  {
+   "id": 472,
+   "run_id": 6,
+   "recording_id": "036646462a66",
+   "ts": 1796912278.971155,
+   "level": "info",
+   "agent": "orchestrator",
+   "kind": "final",
+   "task_key": null,
+   "message": "Run completed_with_errors: 0 task(s) completed, 2 reused from earlier work, 1 failed. Evaluation: 1 task(s) failed: Translate transcript → English",
+   "data": null
+  }
+ ],
+ "agents": {
+  "orchestrator": {
+   "name": "Orchestrator",
+   "role": "Understands the request, plans a task graph, delegates, monitors, adapts and evaluates."
+  },
+  "audio": {
+   "name": "Audio & Transcription Agent",
+   "role": "Validates audio, splits long files, transcribes with timestamps, detects language / speech-vs-music, separates speakers, analyses music."
+  },
+  "structure": {
+   "name": "Topic Structure Agent",
+   "role": "Finds topics/subtopics, chronological structure, transitions, recurring subjects and relationships."
+  },
+  "insight": {
+   "name": "Insight & Summary Agent",
+   "role": "Extracts concepts, arguments, examples, Q&A, references, action items; writes summaries; runs custom analyses."
+  },
+  "translation": {
+   "name": "Translation & Language Agent",
+   "role": "Translates transcripts and structured analysis, keeps terminology consistent, flags uncertain translations, translates questions."
+  },
+  "retrieval": {
+   "name": "Knowledge & QA Agent",
+   "role": "Builds the searchable knowledge base, retrieves evidence, verifies grounding, checks other agents' outputs and assembles reports."
+  }
+ }
+}

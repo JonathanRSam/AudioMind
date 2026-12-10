@@ -1,0 +1,8 @@
+services:
+  audiomind:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [.env]          # put GROQ_API_KEY here
+    volumes: ["audiomind-data:/data"]
+volumes:
+  audiomind-data:
