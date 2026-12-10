@@ -12,3 +12,7 @@ services:
         generateValue: true    # protects your uploads; shown in the Render dashboard
       - key: AUDIOMIND_DATA_DIR
         value: /tmp/audiomind-data
+      - key: AUDIOMIND_PARALLEL_TASKS
+        value: "1"             # keep memory low on the free 512 MB plan
+      - key: MALLOC_ARENA_MAX
+        value: "2"

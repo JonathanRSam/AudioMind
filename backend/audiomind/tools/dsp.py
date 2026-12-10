@@ -108,9 +108,12 @@ def profile_audio(pcm: np.ndarray, sr: int = SR_SPEECH, windows: int = 12, win_s
     starts = np.linspace(0, max(0, total - n), k).astype(int)
     feats = [window_features(pcm[s:s + n], sr) for s in starts]
     scores = [speechiness(f) for f in feats]
-    x = pcm.astype(np.float32) / 32768.0
-    rms_all = float(np.sqrt((x[:: max(1, len(x) // 2_000_000)] ** 2).mean() + 1e-12))
-    fr = _frames(x[:: 1], 400, 800)[:: max(1, (len(x) // 800) // 3000 or 1)]
+    step = max(1, total // 2_000_000)                       # sample instead of converting the whole recording to float (memory)
+    xs = pcm[::step].astype(np.float32) / 32768.0
+    rms_all = float(np.sqrt((xs ** 2).mean() + 1e-12))
+    n_fr = min(3000, max(1, (total - 400) // 800))
+    fs_ = np.linspace(0, max(0, total - 400), n_fr).astype(np.int64)
+    fr = pcm[fs_[:, None] + np.arange(400)[None, :]].astype(np.float32) / 32768.0
     fr_rms = np.sqrt((fr ** 2).mean(1) + 1e-12)
     noise, sig = np.percentile(fr_rms, 10), np.percentile(fr_rms, 90)
     return {
@@ -120,7 +123,7 @@ def profile_audio(pcm: np.ndarray, sr: int = SR_SPEECH, windows: int = 12, win_s
         "music_windows": float(np.mean([s <= 0.35 for s in scores])),
         "loudness_db": round(20 * np.log10(rms_all), 1),
         "snr_db": round(float(20 * np.log10(sig / (noise + 1e-9))), 1),
-        "clipping": round(float((np.abs(x[:: max(1, len(x) // 1_000_000)]) > 0.999).mean()), 4),
+        "clipping": round(float((np.abs(pcm[:: max(1, total // 1_000_000)].astype(np.float32) / 32768.0) > 0.999).mean()), 4),
         "window_starts_s": [round(float(s) / sr, 1) for s in starts],
         "features": {k_: round(float(np.mean([f[k_] for f in feats])), 3) for k_ in feats[0]},
     }

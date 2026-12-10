@@ -116,20 +116,43 @@ def split_audio(path: str, duration: float, target: float, out_dir: str, prefix:
 
 
 def decode_pcm(path: str, sr: int = 16000, start: float | None = None, dur: float | None = None) -> np.ndarray:
+    """Decode to mono int16. Streams ffmpeg's output straight into one preallocated buffer (a naive capture holds ~3 copies, which matters for long files on small servers)."""
     cmd = ["ffmpeg", "-v", "error", "-nostdin"]
     if start is not None:
         cmd += ["-ss", f"{start:.3f}"]
     if dur is not None:
         cmd += ["-t", f"{dur:.3f}"]
     cmd += ["-i", path, "-vn", "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"]
-    r = _run(cmd, 3600, binary=True)
-    if r.returncode != 0 and not r.stdout:
-        raise AudioError("Could not decode audio: " + r.stderr.decode(errors="ignore")[:200])
-    return np.frombuffer(r.stdout, dtype=np.int16)
+    try:
+        total = float(probe(path).get("duration") or 0)
+    except Exception:  # noqa: BLE001
+        total = 0.0
+    est = min(dur, max(0.0, total - (start or 0))) if dur is not None and total else (max(0.0, total - (start or 0)) if total else (dur or 600.0))
+    buf = np.empty(int((est + 2) * sr), dtype=np.int16)
+    n = 0
+    try:
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    except FileNotFoundError as e:
+        raise AudioError("FFmpeg is not installed or not on PATH. Install it from https://ffmpeg.org/download.html") from e
+    assert proc.stdout is not None
+    while True:
+        block = proc.stdout.read(1 << 20)
+        if not block:
+            break
+        k = len(block) // 2
+        if n + k > len(buf):
+            buf = np.concatenate([buf, np.empty(max(k, len(buf) // 2), dtype=np.int16)])
+        buf[n:n + k] = np.frombuffer(block[: k * 2], dtype=np.int16)
+        n += k
+    err = proc.stderr.read().decode(errors="ignore") if proc.stderr else ""
+    proc.wait()
+    if proc.returncode != 0 and n == 0:
+        raise AudioError("Could not decode audio: " + err[:200])
+    return buf[:n].copy() if len(buf) > n * 1.3 else buf[:n]
 
 
 def waveform_peaks(path: str, bins: int = 1200) -> list[float]:
-    sr = 8000
+    sr = 4000
     pcm = decode_pcm(path, sr)
     if len(pcm) == 0:
         return [0.0] * bins
